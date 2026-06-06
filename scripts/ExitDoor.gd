@@ -10,5 +10,8 @@ func open_door() -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.name == "Player" and is_open:
-		get_tree().change_scene_to_file("res://scenes/levels/Level1.tscn")
-		# Later this will go to Level2
+		GameState.current_level += 1
+		if GameState.current_level > 7:
+			get_tree().change_scene_to_file("res://scenes/ui/WinScreen.tscn")
+		else:
+			get_tree().change_scene_to_file("res://scenes/ui/LevelIntro.tscn")

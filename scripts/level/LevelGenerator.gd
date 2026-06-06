@@ -4,123 +4,166 @@ const WALL = 0
 const DARK_FLOOR = 1
 const LIGHT_FLOOR = 2
 
-const MAP_WIDTH = 50
-const MAP_HEIGHT = 50
 const TILE_SIZE = 16
 
-const MIN_ROOM_SIZE = 6
-const MAX_ROOM_SIZE = 14
-const MIN_ROOMS = 4
-const MAX_ROOMS = 6
+# Level configs — size and difficulty scale per level
+# [map_w, map_h, min_rooms, max_rooms, batteries, torches, momos]
+const MIN_ROOM_SIZE = 12
+const MAX_ROOM_SIZE = 20
+
+const LEVEL_CONFIGS = [
+	[60,  60,  3,  4,  2, 3, 1],  # Level 1
+	[65,  65,  3,  5,  3, 3, 1],  # Level 2
+	[70,  70,  4,  5,  3, 4, 2],  # Level 3
+	[75,  75,  4,  6,  4, 4, 2],  # Level 4
+	[80,  80,  5,  6,  4, 5, 3],  # Level 5
+	[85,  85,  5,  7,  5, 5, 3],  # Level 6
+	[90,  90,  6,  7,  5, 6, 4],  # Level 7
+]
 
 var level_num : int = 1
+var map_width  : int = 80
+var map_height : int = 80
 
-var battery_scene = preload("res://scenes/interactables/Battery.tscn")
-var torch_scene = preload("res://scenes/interactables/Torch.tscn")
+var battery_scene  = preload("res://scenes/interactables/Battery.tscn")
+var torch_scene    = preload("res://scenes/interactables/Torch.tscn")
 var exit_door_scene = preload("res://scenes/interactables/ExitDoor.tscn")
-var momo_scene = preload("res://scenes/monsters/Momo.tscn")
+var momo_scene     = preload("res://scenes/monsters/Momo.tscn")
 
-var rooms : Array[Rect2i] = []
-var map_grid : Array[Array] = []
+var rooms        : Array[Rect2i] = []
+var map_grid     : Array = []
+var floor_positions : Array[Vector2i] = []
+var dark_positions  : Array[Vector2i] = []
+
 var tilemap : TileMap
-var open_positions : Array[Vector2i] = []
 
 func _ready() -> void:
 	tilemap = get_parent().get_node("TileMap")
 	if tilemap == null:
 		push_error("TileMap not found!")
 		return
-	generate_level(1)
+	generate_level(GameState.current_level)
 
 func generate_level(lvl: int) -> void:
-	level_num = lvl
-	rooms.clear()
-	map_grid = []
-	open_positions.clear()
-	
-	# Start with all light floor
-	for y in range(MAP_HEIGHT):
-		var row = []
-		for x in range(MAP_WIDTH):
-			if x == 0 or x == MAP_WIDTH - 1 or y == 0 or y == MAP_HEIGHT - 1:
-				row.append(WALL)
-			else:
-				row.append(LIGHT_FLOOR)
-				open_positions.append(Vector2i(x, y))
-		map_grid.append(row)
-	
-	var num_rooms = min(MIN_ROOMS + lvl - 1, MAX_ROOMS)
-	_place_rooms(num_rooms)
-	
-	# NO CORRIDORS - rooms are standalone open alcoves
-	
-	_apply_to_tilemap()
-	_spawn_entities()
+	level_num = clamp(lvl, 1, LEVEL_CONFIGS.size())
+	var cfg = LEVEL_CONFIGS[level_num - 1]
+	map_width  = cfg[0]
+	map_height = cfg[1]
 
-func _place_rooms(count: int) -> void:
+	rooms.clear()
+	floor_positions.clear()
+	dark_positions.clear()
+	map_grid = []
+
+	# Start with ALL walls
+	for y in range(map_height):
+		var row = []
+		for x in range(map_width):
+			row.append(WALL)
+		map_grid.append(row)
+
+	# Carve rooms
+	var num_rooms = randi_range(cfg[2], cfg[3])
+	_carve_rooms(num_rooms)
+
+	# Connect rooms with corridors
+	_carve_corridors()
+
+	# Apply dark/light logic
+	_apply_lighting()
+
+	# Paint tilemap
+	_apply_to_tilemap()
+
+	# Spawn everything
+	_spawn_entities(cfg[4], cfg[5], cfg[6])
+
+# --- ROOM CARVING ---
+func _carve_rooms(count: int) -> void:
 	var attempts = 0
-	var placed = 0
-	
-	while placed < count and attempts < 200:
+	while rooms.size() < count and attempts < 300:
 		attempts += 1
 		var w = randi_range(MIN_ROOM_SIZE, MAX_ROOM_SIZE)
 		var h = randi_range(MIN_ROOM_SIZE, MAX_ROOM_SIZE)
-		
-		# Scatter around edges, not center
-		var x: int
-		var y: int
-		if randf() < 0.5:
-			# Horizontal spread (left or right side)
-			x = randi_range(3, MAP_WIDTH - w - 3)
-			y = randi_range(3, MAP_HEIGHT - h - 3)
-		else:
-			# Vertical spread (top or bottom)
-			x = randi_range(3, MAP_WIDTH - w - 3)
-			y = randi_range(3, MAP_HEIGHT - h - 3)
-		
+		var x = randi_range(2, map_width  - w - 2)
+		var y = randi_range(2, map_height - h - 2)
 		var new_room = Rect2i(x, y, w, h)
-		
-		# Check overlap with padding
+
 		var overlaps = false
 		for room in rooms:
-			var expanded = room.grow(4)
-			if expanded.intersects(new_room):
+			if room.grow(2).intersects(new_room):
 				overlaps = true
 				break
-		
+
 		if not overlaps:
 			rooms.append(new_room)
-			placed += 1
-			
-			# Pick open side: 0=top, 1=right, 2=bottom, 3=left
-			var open_side = randi_range(0, 3)
-			
-			for ry in range(y, y + h):
-				for rx in range(x, x + w):
-					var is_border = (rx == x or rx == x + w - 1 or ry == y or ry == y + h - 1)
-					
-					if is_border:
-						var skip = false
-						match open_side:
-							0: skip = (ry == y)
-							1: skip = (rx == x + w - 1)
-							2: skip = (ry == y + h - 1)
-							3: skip = (rx == x)
-						
-						if not skip:
-							map_grid[ry][rx] = WALL
-							open_positions.erase(Vector2i(rx, ry))
-						else:
-							map_grid[ry][rx] = DARK_FLOOR
-							open_positions.append(Vector2i(rx, ry))
-					else:
-						map_grid[ry][rx] = DARK_FLOOR
-						open_positions.append(Vector2i(rx, ry))
+			_carve_rect(new_room)
 
+func _carve_rect(room: Rect2i) -> void:
+	for y in range(room.position.y, room.position.y + room.size.y):
+		for x in range(room.position.x, room.position.x + room.size.x):
+			if y > 0 and y < map_height-1 and x > 0 and x < map_width-1:
+				map_grid[y][x] = DARK_FLOOR
+
+# --- CORRIDOR CARVING ---
+func _carve_corridors() -> void:
+	# Connect each room to the next with an L-shaped corridor
+	for i in range(rooms.size() - 1):
+		var a = rooms[i].get_center()
+		var b = rooms[i + 1].get_center()
+		# Horizontal then vertical
+		if randf() < 0.5:
+			_carve_h_corridor(a.x, b.x, a.y)
+			_carve_v_corridor(a.y, b.y, b.x)
+		else:
+			_carve_v_corridor(a.y, b.y, a.x)
+			_carve_h_corridor(a.x, b.x, b.y)
+
+func _carve_h_corridor(x1: int, x2: int, y: int) -> void:
+	var start = min(x1, x2)
+	var end   = max(x1, x2)
+	for x in range(start, end + 1):
+		for dy in range(-4, 5):  # 9 tiles wide
+			var ny = y + dy
+			if ny > 0 and ny < map_height-1 and x > 0 and x < map_width-1:
+				map_grid[ny][x] = DARK_FLOOR
+
+func _carve_v_corridor(y1: int, y2: int, x: int) -> void:
+	var start = min(y1, y2)
+	var end   = max(y1, y2)
+	for y in range(start, end + 1):
+		for dx in range(-4, 5):  # 9 tiles wide
+			var nx = x + dx
+			if y > 0 and y < map_height-1 and nx > 0 and nx < map_width-1:
+				map_grid[y][nx] = DARK_FLOOR
+
+# --- LIGHTING ---
+func _apply_lighting() -> void:
+	# First room is lit — player spawn area
+	# Everything else is dark
+	floor_positions.clear()
+	dark_positions.clear()
+
+	for y in range(map_height):
+		for x in range(map_width):
+			if map_grid[y][x] == DARK_FLOOR:
+				floor_positions.append(Vector2i(x, y))
+				dark_positions.append(Vector2i(x, y))
+
+	# Light up the first room only
+	if rooms.size() > 0:
+		var first = rooms[0]
+		for y in range(first.position.y, first.position.y + first.size.y):
+			for x in range(first.position.x, first.position.x + first.size.x):
+				if map_grid[y][x] == DARK_FLOOR:
+					map_grid[y][x] = LIGHT_FLOOR
+					dark_positions.erase(Vector2i(x, y))
+
+# --- TILEMAP ---
 func _apply_to_tilemap() -> void:
 	tilemap.clear()
-	for y in range(MAP_HEIGHT):
-		for x in range(MAP_WIDTH):
+	for y in range(map_height):
+		for x in range(map_width):
 			var pos = Vector2i(x, y)
 			match map_grid[y][x]:
 				WALL:
@@ -130,53 +173,62 @@ func _apply_to_tilemap() -> void:
 				LIGHT_FLOOR:
 					tilemap.set_cell(0, pos, 0, Vector2i(1, 0))
 
-func _spawn_entities() -> void:
+# --- ENTITY SPAWNING ---
+func _spawn_entities(battery_count: int, torch_count: int, momo_count: int) -> void:
 	var interactables = get_parent().get_node("Interactables")
-	var torches_node = get_parent().get_node("Torches")
+	var torches_node  = get_parent().get_node("Torches")
 	var monsters_node = get_parent().get_node("Monsters")
-	
-	var player = get_parent().get_node("Player")
+	var player        = get_parent().get_node("Player")
+
 	if player == null:
 		push_error("Player not found!")
 		return
-	
-	# Move player to random open position (light floor)
-	var available = open_positions.duplicate()
+
+	# Clear old entities
+	for child in interactables.get_children():
+		child.queue_free()
+	for child in torches_node.get_children():
+		child.queue_free()
+	for child in monsters_node.get_children():
+		child.queue_free()
+
+	# Shuffle positions
+	var available = floor_positions.duplicate()
 	available.shuffle()
-	var player_pos = _get_world_pos(available.pop_back())
-	player.global_position = player_pos
-	
-	# Spawn exit far from player
-	var exit_pos = _get_world_pos(available[available.size() - 1])
-	available.remove_at(available.size() - 1)
+
+	# Player spawns in first room center
+	if rooms.size() > 0:
+		player.global_position = _world(rooms[0].get_center())
+	else:
+		player.global_position = _world(available.pop_back())
+
+	# Exit door in last room
+	var exit_pos = _world(rooms[rooms.size()-1].get_center()) if rooms.size() > 1 else _world(available.pop_back())
 	var exit = exit_door_scene.instantiate()
 	exit.global_position = exit_pos
 	interactables.add_child(exit)
-	
-	# Spawn batteries in dark rooms
-	var batteries_needed = 2 + level_num
-	for i in range(min(batteries_needed, available.size())):
-		var pos = _get_world_pos(available.pop_back())
+
+	# Batteries in dark areas
+	var dark_avail = dark_positions.duplicate()
+	dark_avail.shuffle()
+	for i in range(min(battery_count, dark_avail.size())):
 		var battery = battery_scene.instantiate()
-		battery.global_position = pos
+		battery.global_position = _world(dark_avail.pop_back())
 		interactables.add_child(battery)
-	
-	# Spawn torches in dark rooms
-	var torch_count = 3 + level_num
-	for i in range(min(torch_count, available.size())):
-		var pos = _get_world_pos(available.pop_back())
+
+	# Torches scattered in dark areas
+	for i in range(min(torch_count, dark_avail.size())):
 		var torch = torch_scene.instantiate()
-		torch.global_position = pos
+		torch.global_position = _world(dark_avail.pop_back())
 		torches_node.add_child(torch)
-	
-	# Spawn Momos
-	var num_momos = 1 + (level_num - 1)
-	for i in range(min(num_momos, available.size())):
-		var pos = _get_world_pos(available.pop_back())
+
+	# Momos spawn far from player — use last rooms
+	for i in range(min(momo_count, rooms.size() - 1)):
+		var room = rooms[rooms.size() - 1 - i]
 		var momo = momo_scene.instantiate()
-		momo.global_position = pos
+		momo.global_position = _world(room.get_center())
 		momo.player = player
 		monsters_node.add_child(momo)
 
-func _get_world_pos(grid_pos: Vector2i) -> Vector2:
+func _world(grid_pos: Vector2i) -> Vector2:
 	return Vector2(grid_pos.x * TILE_SIZE, grid_pos.y * TILE_SIZE)

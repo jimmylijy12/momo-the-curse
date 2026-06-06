@@ -21,14 +21,70 @@ const TYPE_SPEED : float = 0.04
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	# Small delay so the SPACE key from main menu doesn't instantly skip
 	await get_tree().create_timer(0.3).timeout
-	setup(GameState.current_level, GameState.total_levels, [
-		"► Monster can [color=#c0392b]MOVE[/color]",
-		"► Monster can [color=#c0392b]SEE[/color]",
-		"► Collect [color=#e8a020]3 BATTERIES[/color]",
-		"► Reach the [color=#d4d4e0]EXIT[/color]"
-	])
+	setup(GameState.current_level, 7, _get_lines_for_level(GameState.current_level))
+
+func _get_lines_for_level(lvl: int) -> Array:
+	match lvl:
+		1:
+			return [
+				"► MOMO CAN [color=#c0392b]MOVE[/color]",
+				"► MOMO CAN [color=#c0392b]SEE[/color]",
+				"► COLLECT [color=#e8a020]3 BATTERIES[/color]",
+				"► REACH THE [color=#d4d4e0]EXIT[/color]"
+			]
+		2:
+			return [
+				"► A NEW THREAT HAS ARRIVED",
+				"► MOMO CAN [color=#c0392b]MOVE[/color]",
+				"► MOMO CAN [color=#c0392b]SEE[/color]",
+				"► MOMO CAN [color=#c0392b]PHASE THROUGH WALLS[/color]",
+				"► COLLECT [color=#e8a020]4 BATTERIES[/color]",
+				"► REACH THE [color=#d4d4e0]EXIT[/color]"
+			]
+		3:
+			return [
+				"► TWO NOW HUNT YOU",
+				"► MOMO CAN [color=#c0392b]MOVE[/color]",
+				"► MOMO CAN [color=#c0392b]SEE[/color]",
+				"► MOMO CAN [color=#c0392b]PHASE THROUGH WALLS[/color]",
+				"► COLLECT [color=#e8a020]4 BATTERIES[/color]",
+				"► USE [color=#d4d4e0]TORCHES[/color] TO NAVIGATE"
+			]
+		4:
+			return [
+				"► THE DARK GROWS DEEPER",
+				"► TWO MOMOS HUNT YOU",
+				"► MOMO IS [color=#c0392b]FASTER[/color]",
+				"► COLLECT [color=#e8a020]5 BATTERIES[/color]",
+				"► TORCHES ARE YOUR ONLY LIGHT"
+			]
+		5:
+			return [
+				"► YOU CANNOT HIDE FOREVER",
+				"► THREE MOMOS HUNT YOU",
+				"► MOMO IS [color=#c0392b]FASTER[/color]",
+				"► MOMO CAN [color=#c0392b]HEAR YOU RUN[/color]",
+				"► COLLECT [color=#e8a020]5 BATTERIES[/color]"
+			]
+		6:
+			return [
+				"► ALMOST THERE",
+				"► THREE MOMOS",
+				"► THEY ARE [color=#c0392b]RELENTLESS[/color]",
+				"► COLLECT [color=#e8a020]6 BATTERIES[/color]",
+				"► WALK SLOWLY"
+			]
+		7:
+			return [
+				"► FINAL LEVEL",
+				"► FOUR MOMOS HUNT YOU",
+				"► THEY ARE [color=#c0392b]EVERYWHERE[/color]",
+				"► COLLECT [color=#e8a020]6 BATTERIES[/color]",
+				"► [color=#c0392b]SURVIVE[/color]"
+			]
+		_:
+			return ["► GOOD LUCK"]
 
 func setup(level_num: int, total_levels: int, lines: Array) -> void:
 	level_label.text = "LEVEL " + str(level_num) + " / " + str(total_levels)
@@ -114,9 +170,7 @@ func _partial_bbcode(full: String, n: int) -> String:
 
 func _input(event: InputEvent) -> void:
 	if not can_continue or scene_changing:
-		print("blocked — can_continue: ", can_continue, " scene_changing: ", scene_changing)
 		return
 	if event.is_pressed() and not event.is_echo():
-		print("CHANGING SCENE TO LEVEL 1")
 		scene_changing = true
 		get_tree().change_scene_to_file("res://scenes/levels/Level1.tscn")
