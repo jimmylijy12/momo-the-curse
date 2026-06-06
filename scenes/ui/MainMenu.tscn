@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://buct1bwg82jhn"]
+
+[ext_resource type="Script" uid="uid://jk4xmul4mm1n" path="res://scripts/MainMenu.gd" id="1_6jbdy"]
+[ext_resource type="FontFile" uid="uid://b8dq6ski32t4h" path="res://assets/fonts/VCR_OSD_MONO_1.001.ttf" id="2_2ysvc"]
+[ext_resource type="AudioStream" uid="uid://cwse5v8mf8mby" path="res://assets/audio/horror logo.wav" id="2_iwbf0"]
+[ext_resource type="AudioStream" uid="uid://cxbq2r2lmpmym" path="res://assets/audio/click sound.wav" id="3_iwbf0"]
+
+[sub_resource type="Theme" id="Theme_iwbf0"]
+default_font = ExtResource("2_2ysvc")
+default_font_size = 6
+
+[node name="MainMenu" type="CanvasLayer" unique_id=2050549486]
+script = ExtResource("1_6jbdy")
+
+[node name="Control" type="Control" parent="." unique_id=1032257200]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_iwbf0")
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=847598820]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03137255, 0.03137255, 0.03137255, 1)
+
+[node name="Title" type="Label" parent="Control" unique_id=974120519]
+modulate = Color(0.7529412, 0.22352941, 0.16862746, 1)
+layout_mode = 0
+offset_left = 80.0
+offset_top = 40.0
+offset_right = 193.0
+offset_bottom = 63.0
+theme_override_colors/font_color = Color(0.7529412, 0.22352941, 0.16862746, 1)
+theme_override_font_sizes/font_size = 16
+text = "SHADOW
+GAME"
+horizontal_alignment = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Control" unique_id=304281747]
+stream = ExtResource("2_iwbf0")
+autoplay = true
+
+[node name="HoverSound" type="AudioStreamPlayer" parent="Control" unique_id=1027957448]
+stream = ExtResource("3_iwbf0")
+
+[node name="MenuContainer" type="VBoxContainer" parent="Control" unique_id=475930457]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 0
+offset_left = 70.0
+offset_top = 90.0
+offset_right = 184.0
+offset_bottom = 172.0
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="StoryButton" type="Button" parent="Control/MenuContainer" unique_id=95438306]
+custom_minimum_size = Vector2(50, 18)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 6
+text = "STORY"
+
+[node name="LevelSelect" type="Button" parent="Control/MenuContainer" unique_id=1060545556]
+custom_minimum_size = Vector2(50, 18)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 6
+text = "LEVEL SELECT"
+
+[node name="Options" type="Button" parent="Control/MenuContainer" unique_id=785757269]
+custom_minimum_size = Vector2(50, 18)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 6
+text = "OPTIONS"
+
+[node name="VolumeSlider" type="HSlider" parent="Control/MenuContainer" unique_id=132022424]
+custom_minimum_size = Vector2(50, 10)
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 0.8
+
+[connection signal="pressed" from="Control/MenuContainer/StoryButton" to="." method="_on_story_pressed"]
+[connection signal="pressed" from="Control/MenuContainer/StoryButton" to="." method="_on_story_button_pressed"]
+[connection signal="pressed" from="Control/MenuContainer/LevelSelect" to="." method="_on_level_select_pressed"]
+[connection signal="pressed" from="Control/MenuContainer/Options" to="." method="_on_options_pressed"]

@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://t725kwscw7ta"]
+
+[ext_resource type="Script" uid="uid://cikmuiyuw5xsc" path="res://scripts/HUD.gd" id="1_kw0id"]
+[ext_resource type="FontFile" uid="uid://b8dq6ski32t4h" path="res://assets/fonts/VCR_OSD_MONO_1.001.ttf" id="2_atyv1"]
+
+[sub_resource type="Theme" id="Theme_6ll6g"]
+default_font = ExtResource("2_atyv1")
+default_font_size = 6
+
+[node name="HUD" type="CanvasLayer" unique_id=68117221]
+script = ExtResource("1_kw0id")
+
+[node name="Control" type="Control" parent="." unique_id=1321559901]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme = SubResource("Theme_6ll6g")
+
+[node name="BatteryLabel" type="Label" parent="Control" unique_id=932244948]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 69.0
+offset_bottom = 33.0
+text = "🔋 0 / 3"
+
+[node name="StatusLabel" type="Label" parent="Control" unique_id=1181852766]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 30.0
+offset_right = 50.0
+offset_bottom = 53.0

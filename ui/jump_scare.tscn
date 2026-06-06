@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dsfjasjdg48qm"]
+
+[node name="JumpScare" type="Control" unique_id=2108555319]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=339929188]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0.050980393, 0.050980393, 0.050980393, 1)
+
+[node name="Label" type="Label" parent="." unique_id=729039451]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "YOU WERE CAUGHT"

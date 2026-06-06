@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://kgi88iqer266"]
+
+[ext_resource type="Script" uid="uid://bosnxm4srokrf" path="res://scripts/GameOver.gd" id="1_kp3qx"]
+[ext_resource type="FontFile" uid="uid://b8dq6ski32t4h" path="res://assets/fonts/VCR_OSD_MONO_1.001.ttf" id="2_57v1k"]
+
+[sub_resource type="Theme" id="Theme_05upv"]
+default_font = ExtResource("2_57v1k")
+default_font_size = 6
+
+[node name="GameOver" type="CanvasLayer" unique_id=2083585148]
+script = ExtResource("1_kp3qx")
+
+[node name="Control" type="Control" parent="." unique_id=623345061]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme = SubResource("Theme_05upv")
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=1441356543]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="Control/ColorRect" unique_id=1759073558]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "YOU WERE CAUGHT"
+
+[node name="Label2" type="Label" parent="Control/ColorRect" unique_id=979053686]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Press SPACE to try again"

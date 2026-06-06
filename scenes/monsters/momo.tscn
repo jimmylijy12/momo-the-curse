@@ -1,0 +1,110 @@
+[gd_scene format=3 uid="uid://dqj5c6woe7ues"]
+
+[ext_resource type="Script" uid="uid://bi6ohw58dvjty" path="res://scripts/momo.gd" id="1_y6v15"]
+[ext_resource type="Texture2D" uid="uid://ybvpqpdiafqe" path="res://assets/sprites/momo_head.png" id="2_4wg1p"]
+[ext_resource type="Texture2D" uid="uid://dekfmtdyi1lrm" path="res://assets/sprites/momo_arm.png" id="3_3knuy"]
+[ext_resource type="Texture2D" uid="uid://ce8ttf5x5wx1k" path="res://assets/sprites/momo_upperArm.png" id="4_2my2i"]
+[ext_resource type="Texture2D" uid="uid://sgx8qv8symn7" path="res://assets/sprites/momo_claw.png" id="5_fnd6p"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dinl8"]
+radius = 20.0
+height = 60.0
+
+[sub_resource type="SkeletonModificationStack2D" id="SkeletonModificationStack2D_2my2i"]
+enabled = true
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4wg1p"]
+radius = 50.0
+
+[node name="Momo" type="CharacterBody2D" unique_id=2083617072]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_y6v15")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=605828096]
+shape = SubResource("CapsuleShape2D_dinl8")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=475048408]
+
+[node name="Skeleton2D" type="Skeleton2D" parent="." unique_id=478441905]
+modification_stack = SubResource("SkeletonModificationStack2D_2my2i")
+
+[node name="BodyBone" type="Bone2D" parent="Skeleton2D" unique_id=1047812850]
+position = Vector2(1, 1)
+rest = Transform2D(1, 0, 0, 1, 1, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="Skeleton2D/BodyBone" unique_id=486154748]
+position = Vector2(-1, 5)
+texture = ExtResource("2_4wg1p")
+
+[node name="UpperArmBone" type="Bone2D" parent="Skeleton2D/BodyBone" unique_id=1032430619]
+position = Vector2(20, -1)
+rotation = -0.3034564
+scale = Vector2(0.9999784, 0.9999784)
+rest = Transform2D(0.9545734, -0.2979031, 0.2979031, 0.9545734, 20, -1)
+
+[node name="Sprite2D" type="Sprite2D" parent="Skeleton2D/BodyBone/UpperArmBone" unique_id=929105056]
+position = Vector2(18, 4)
+scale = Vector2(0.4765625, 0.6015625)
+texture = ExtResource("3_3knuy")
+
+[node name="ForearmBone" type="Bone2D" parent="Skeleton2D/BodyBone/UpperArmBone" unique_id=1425292157]
+position = Vector2(38.000008, 1.000001)
+rotation = 1.5626467
+scale = Vector2(1.0000064, 1.0000064)
+rest = Transform2D(0.2512887, 0.9679189, -0.9679189, 0.2512887, 38, 1.0000005)
+
+[node name="Sprite2D" type="Sprite2D" parent="Skeleton2D/BodyBone/UpperArmBone/ForearmBone" unique_id=1775378590]
+position = Vector2(18, -2.3841858e-07)
+scale = Vector2(0.578125, 0.6171875)
+texture = ExtResource("4_2my2i")
+
+[node name="HandBone" type="Bone2D" parent="Skeleton2D/BodyBone/UpperArmBone/ForearmBone" unique_id=723761165]
+position = Vector2(31, 0)
+scale = Vector2(1.0000011, 1.0000011)
+rest = Transform2D(0.763533, 0.64577025, -0.64577025, 0.763533, 31, -3.8146973e-06)
+
+[node name="Sprite2D" type="Sprite2D" parent="Skeleton2D/BodyBone/UpperArmBone/ForearmBone/HandBone" unique_id=1403788620]
+position = Vector2(10, 3)
+texture = ExtResource("5_fnd6p")
+
+[node name="RightUpperArmBone" type="Bone2D" parent="Skeleton2D/BodyBone" unique_id=279407560]
+position = Vector2(-20, -1)
+rotation = 2.8291075
+scale = Vector2(0.9999909, 0.9999909)
+rest = Transform2D(-0.9988516, -0.047451314, 0.047451314, -0.9988516, -20, -1)
+
+[node name="Sprite2D" type="Sprite2D" parent="Skeleton2D/BodyBone/RightUpperArmBone" unique_id=1626786404]
+position = Vector2(18, 4)
+scale = Vector2(0.4765625, 0.6015625)
+texture = ExtResource("3_3knuy")
+
+[node name="ForearmBone" type="Bone2D" parent="Skeleton2D/BodyBone/RightUpperArmBone" unique_id=1331355792]
+position = Vector2(38, 0.9999957)
+rotation = -0.94614035
+scale = Vector2(0.99999386, 0.99999386)
+rest = Transform2D(0.5848113, -0.8111498, 0.8111498, 0.5848113, 38, 0.99999803)
+
+[node name="Sprite2D" type="Sprite2D" parent="Skeleton2D/BodyBone/RightUpperArmBone/ForearmBone" unique_id=2031269059]
+position = Vector2(18, -2.3841858e-07)
+scale = Vector2(0.578125, 0.6171875)
+texture = ExtResource("4_2my2i")
+
+[node name="HandBone" type="Bone2D" parent="Skeleton2D/BodyBone/RightUpperArmBone/ForearmBone" unique_id=1005007814]
+position = Vector2(30.000046, 7.6293945e-06)
+rotation = -1.0988563
+scale = Vector2(0.99999875, 0.99999875)
+rest = Transform2D(0.57108176, -0.820893, 0.820893, 0.57108176, 30.000397, 1.1444092e-05)
+
+[node name="Sprite2D" type="Sprite2D" parent="Skeleton2D/BodyBone/RightUpperArmBone/ForearmBone/HandBone" unique_id=239553397]
+position = Vector2(12, 4)
+texture = ExtResource("5_fnd6p")
+
+[node name="CatchZone" type="Area2D" parent="." unique_id=290021032]
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CatchZone" unique_id=1894925794]
+shape = SubResource("CircleShape2D_4wg1p")
+
+[connection signal="body_entered" from="CatchZone" to="." method="_on_catch_zone_body_entered"]

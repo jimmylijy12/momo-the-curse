@@ -1,3 +1,24 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+
+# Godot 3 specific ignores (Keep if migrating older projects)
+.import/
+
+# Imported translations (automatically generated from CSV files)
+*.translation
+
+# Mono/C# specific ignores (Safe to keep even for GDScript)
+.mono/
+data_*/
+mono_crash.*.json
+
+# Export templates (Ignore binary builds so they don't clog Git)
+export.cfg
+export_presets.cfg
+
+# System / Editor-specific ignores
+.DS_Store
+.directory
+*.blend1
+*.bak

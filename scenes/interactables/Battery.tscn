@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://bwnr0u1votmnv"]
+
+[ext_resource type="Script" uid="uid://cqr2psobuxchm" path="res://scripts/interactables/Battery.gd" id="1_ijg2u"]
+[ext_resource type="Texture2D" uid="uid://lh4fewgf5dkq" path="res://assets/sprites/battery.png" id="2_pdg7b"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ijg2u"]
+radius = 20.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pdg7b"]
+bg_color = Color(0.22745098, 0.22745098, 0.2901961, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jdqht"]
+bg_color = Color(0.9098039, 0.627451, 0.1254902, 1)
+
+[node name="Battery" type="Area2D" unique_id=1071945555]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_ijg2u")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1134940022]
+shape = SubResource("CircleShape2D_ijg2u")
+
+[node name="PromptLabel" type="Label" parent="." unique_id=691126143]
+visible = false
+offset_left = -40.0
+offset_top = -20.0
+offset_right = 148.0
+offset_bottom = -5.0
+theme_override_font_sizes/font_size = 8
+text = "Hold [E] to activate"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=590470308]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2_pdg7b")
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1079901443]
+offset_left = -10.0
+offset_top = 15.0
+offset_right = 30.0
+offset_bottom = 30.0
+scale = Vector2(0.5, 0.5)
+theme_override_styles/background = SubResource("StyleBoxFlat_pdg7b")
+theme_override_styles/fill = SubResource("StyleBoxFlat_jdqht")

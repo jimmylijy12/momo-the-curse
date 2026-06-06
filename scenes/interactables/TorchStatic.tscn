@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://b012jgix14fvi"]
+
+[ext_resource type="Texture2D" uid="uid://c4025dawf31vp" path="res://assets/sprites/Torch Animated.png" id="1_yfpgm"]
+
+[sub_resource type="Gradient" id="Gradient_31n82"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_nyx5g"]
+gradient = SubResource("Gradient_31n82")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y44f2"]
+atlas = ExtResource("1_yfpgm")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qsk4p"]
+atlas = ExtResource("1_yfpgm")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_81m1a"]
+atlas = ExtResource("1_yfpgm")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jxjs2"]
+atlas = ExtResource("1_yfpgm")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tniie"]
+atlas = ExtResource("1_yfpgm")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0wito"]
+atlas = ExtResource("1_yfpgm")
+region = Rect2(64, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t85hm"]
+atlas = ExtResource("1_yfpgm")
+region = Rect2(128, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wravr"]
+atlas = ExtResource("1_yfpgm")
+region = Rect2(192, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l0tmj"]
+atlas = ExtResource("1_yfpgm")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6ywp4"]
+animations = [{
+"frames": [],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y44f2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qsk4p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_81m1a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jxjs2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tniie")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0wito")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t85hm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wravr")
+}],
+"loop": true,
+"name": &"lit",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l0tmj")
+}],
+"loop": true,
+"name": &"unlit",
+"speed": 5.0
+}]
+
+[node name="TorchStatic" type="Node2D" unique_id=1532943149]
+
+[node name="PointLight2D2" type="PointLight2D" parent="." unique_id=634335931]
+color = Color(1, 0.6666667, 0.26666668, 1)
+energy = 0.8
+range_z_min = 150
+range_z_max = 200
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_nyx5g")
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="." unique_id=234779964]
+sprite_frames = SubResource("SpriteFrames_6ywp4")
+animation = &"lit"
