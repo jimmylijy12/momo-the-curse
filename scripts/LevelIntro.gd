@@ -17,7 +17,7 @@ var can_continue  : bool   = false
 var waiting       : bool   = false
 var scene_changing : bool  = false  # prevents double trigger
 
-const TYPE_SPEED : float = 0.04
+const TYPE_SPEED : float = 0.01
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS

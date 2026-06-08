@@ -228,7 +228,30 @@ func _spawn_entities(battery_count: int, torch_count: int, momo_count: int) -> v
 		var momo = momo_scene.instantiate()
 		momo.global_position = _world(room.get_center())
 		momo.player = player
+		# In LevelGenerator._spawn_entities after momo.player = player:
+		match level_num:
+			1, 2:
+				momo.PATROL_SPEED = 35.0
+				momo.CHASE_SPEED  = 55.0
+				momo.SIGHT_RANGE  = 120.0
+			3, 4:
+				momo.PATROL_SPEED = 40.0
+				momo.CHASE_SPEED  = 60.0
+				momo.SIGHT_RANGE  = 140.0
+				momo.can_hear = true
+			5, 6:
+				momo.PATROL_SPEED = 45.0
+				momo.CHASE_SPEED  = 65.0
+				momo.SIGHT_RANGE  = 160.0
+				momo.can_hear = true
+			7:
+				momo.PATROL_SPEED = 50.0
+				momo.CHASE_SPEED  = 75.0
+				momo.SIGHT_RANGE  = 200.0
+				momo.can_hear = true
+		momo.map_bounds = Vector2(map_width * TILE_SIZE, map_height * TILE_SIZE)
 		monsters_node.add_child(momo)
+
 
 func _world(grid_pos: Vector2i) -> Vector2:
 	return Vector2(grid_pos.x * TILE_SIZE, grid_pos.y * TILE_SIZE)

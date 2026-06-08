@@ -2,9 +2,9 @@ extends CharacterBody2D
 
 enum State { PATROL, CHASE }
 
-const PATROL_SPEED = 35.0
-const CHASE_SPEED  = 55.0
-const SIGHT_RANGE  = 120.0
+var PATROL_SPEED : float = 35.0
+var CHASE_SPEED  : float = 55.0
+var SIGHT_RANGE  : float = 120.0
 const SIGHT_ANGLE  = 70.0
 const STRIDE_WIDTH = 40.0
 const REACH        = 45.0
@@ -15,6 +15,7 @@ var state        : State = State.PATROL
 var patrol_timer : float  = 0.0
 var patrol_dir   : Vector2 = Vector2.ZERO
 var smoothed_dir : Vector2 = Vector2.DOWN
+var map_bounds : Vector2 = Vector2(800, 800)
 
 @onready var upper_left  = $Skeleton2D/BodyBone/UpperArmBone
 @onready var lower_left  = $Skeleton2D/BodyBone/UpperArmBone/ForearmBone
@@ -43,6 +44,11 @@ var right_was_stepping : bool = false
 const SHAKE_MAX_DIST : float = 250.0
 const SHAKE_MAX_STRENGTH : float = 4.0
 
+# Sound detection — activated from level 3 onwards
+var can_hear : bool = false
+const HEAR_RANGE_WALK : float = 120.0  
+const HEAR_RANGE_RUN  : float = 250.0
+
 func _ready() -> void:
 	_pick_new_patrol_dir()
 	# Plant both hands at rest to start
@@ -57,6 +63,7 @@ func _physics_process(delta: float) -> void:
 		State.PATROL:
 			_do_patrol()
 			_check_sight()
+			_check_sound()
 		State.CHASE:
 			_do_chase()
 			_check_lost_sight()
@@ -76,8 +83,8 @@ func _physics_process(delta: float) -> void:
 	# Clamp to map bounds
 	var map_width = 50 * 16  # MAP_WIDTH * TILE_SIZE
 	var map_height = 50 * 16
-	global_position.x = clamp(global_position.x, 8, map_width - 8)
-	global_position.y = clamp(global_position.y, 8, map_height - 8)
+	global_position.x = clamp(global_position.x, 8, map_bounds.x - 8)
+	global_position.y = clamp(global_position.y, 8, map_bounds.y - 8)
 
 	queue_redraw()
 
@@ -185,7 +192,7 @@ func _aim_arm(upper: Bone2D, lower: Bone2D, target_local: Vector2, bend_dir: flo
 		return
 
 	var cos_angle = (upper_len * upper_len + total_dist * total_dist - lower_len * lower_len) \
-					/ (2.0 * upper_len * total_dist)
+		/ (2.0 * upper_len * total_dist)
 	cos_angle = clamp(cos_angle, -1.0, 1.0)
 	var elbow_angle = acos(cos_angle)
 
@@ -241,3 +248,29 @@ func _on_body_entered(body: Node2D) -> void:
 func _on_catch_zone_body_entered(body: Node2D) -> void:
 	if body.name == "Player":
 		body.caught()
+
+func _check_sound() -> void:
+	if not can_hear or player == null:
+		return
+	
+	var dist = global_position.distance_to(player.global_position)
+	var noise = player.noise_level
+	
+	print("SOUND CHECK — noise: ", noise, " dist: ", dist, " can_hear: ", can_hear)
+	
+	var hear_range : float = 0.0
+	if noise >= 70.0:
+		hear_range = HEAR_RANGE_RUN
+		print("Player is RUNNING — hear range: ", hear_range)
+	elif noise >= 20.0:
+		hear_range = HEAR_RANGE_WALK
+		print("Player is WALKING — hear range: ", hear_range)
+	else:
+		print("Player is SILENT — not detectable")
+		return
+	
+	if dist <= hear_range:
+		print(">>> MOMO HEARD PLAYER — switching to CHASE")
+		state = State.CHASE
+	else:
+		print("Player too far to hear — dist: ", dist, " need: ", hear_range)

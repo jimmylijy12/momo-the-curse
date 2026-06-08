@@ -12,6 +12,12 @@ func _ready() -> void:
 	interaction_key = "interact"
 
 func _on_interact() -> void:
+	# Briefly spike the player's noise level
+	var player = get_tree().get_first_node_in_group("player")
+	if player:
+		player.noise_level = 100.0  # loud activation noise
+		await get_tree().create_timer(0.5).timeout
+		# noise_level returns to normal automatically next frame
 	collected.emit()
 	queue_free()
 
