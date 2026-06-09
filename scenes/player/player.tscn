@@ -209,4 +209,4 @@ animation = &"idle_down"
 
 [node name="StepPlayer" type="AudioStreamPlayer" parent="." unique_id=720206409]
 stream = ExtResource("7_0owmy")
-volume_db = 5.0
+volume_db = 10.0

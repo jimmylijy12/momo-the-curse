@@ -169,8 +169,43 @@ func _partial_bbcode(full: String, n: int) -> String:
 	return result
 
 func _input(event: InputEvent) -> void:
-	if not can_continue or scene_changing:
+	if not event.is_pressed() or event.is_echo():
 		return
-	if event.is_pressed() and not event.is_echo():
+	
+	if scene_changing:
+		return
+	
+	if not typing_done:
+		# Skip typing — show all lines instantly
+		_skip_typing()
+		return
+	
+	if can_continue:
 		scene_changing = true
 		get_tree().change_scene_to_file("res://scenes/levels/Level1.tscn")
+
+func _skip_typing() -> void:
+	# Clear existing labels
+	for child in lines_container.get_children():
+		child.queue_free()
+	
+	# Show all lines instantly
+	for line in lines_data:
+		var label = RichTextLabel.new()
+		label.bbcode_enabled = true
+		label.fit_content = true
+		label.scroll_active = false
+		label.custom_minimum_size = Vector2(300, 16)
+		label.text = line
+		var font = load("res://assets/fonts/VCR_OSD_MONO_1.001.ttf")
+		label.add_theme_font_override("normal_font", font)
+		label.add_theme_font_size_override("normal_font_size", 6)
+		label.add_theme_color_override("default_color", Color("#d4d4e0"))
+		lines_container.add_child(label)
+	
+	# Stop typing and allow continue
+	typing_done = true
+	waiting = false
+	current_label = null
+	press_label.visible = true
+	can_continue = true

@@ -53,9 +53,6 @@ const HEAR_RANGE_WALK : float = 120.0
 const HEAR_RANGE_RUN  : float = 250.0
 
 # Map grid reference
-var map_grid : Array = []
-var map_width : int = 0
-var map_height : int = 0
 const TILE_SIZE = 32  # Match your generator
 
 func _ready() -> void:
@@ -63,51 +60,26 @@ func _ready() -> void:
 	_pick_new_patrol_dir()
 	left_planted  = global_position + Vector2(-STRIDE_WIDTH, 10)
 	right_planted = global_position + Vector2( STRIDE_WIDTH, 10)
-	
-	# Get map grid from LevelGenerator
-	call_deferred("_setup_map_reference")
 
-func _setup_map_reference():
-	var generator = get_tree().current_scene.get_node("LevelGenerator")
-	if generator:
-		map_grid = generator.map_grid
-		map_width = generator.map_width
-		map_height = generator.map_height
 
-func _is_floor_position(world_pos: Vector2) -> bool:
-	if map_grid.is_empty():
-		return true
-	
-	# Use proper rounding for grid alignment
-	var grid_x = int(floor(world_pos.x / TILE_SIZE))
-	var grid_y = int(floor(world_pos.y / TILE_SIZE))
-	
-	if grid_x < 0 or grid_x >= map_width or grid_y < 0 or grid_y >= map_height:
-		return false
-	
-	var tile = map_grid[grid_y][grid_x]
-	return tile == 2  # FLOOR = 2
+#func _find_valid_direction() -> Vector2:
+	#var best_dir = Vector2.ZERO
+	#var best_dist = 0.0
+	#for i in range(8):
+		#var angle = i * PI / 4.0
+		#var test_dir = Vector2(cos(angle), sin(angle))
+		#var test_pos = global_position + test_dir * 30.0
+		#if _can_move_to(test_pos):
+			#if state == State.CHASE and player != null:
+				#var to_player = (player.global_position - global_position).normalized()
+				#var alignment = test_dir.dot(to_player)
+				#if alignment > best_dist:
+					#best_dist = alignment
+					#best_dir = test_dir
+			#else:
+				#return test_dir
+	#return best_dir
 
-func _can_move_to(world_pos: Vector2) -> bool:
-	return _is_floor_position(world_pos)
-
-func _find_valid_direction() -> Vector2:
-	var best_dir = Vector2.ZERO
-	var best_dist = 0.0
-	for i in range(8):
-		var angle = i * PI / 4.0
-		var test_dir = Vector2(cos(angle), sin(angle))
-		var test_pos = global_position + test_dir * 30.0
-		if _can_move_to(test_pos):
-			if state == State.CHASE and player != null:
-				var to_player = (player.global_position - global_position).normalized()
-				var alignment = test_dir.dot(to_player)
-				if alignment > best_dist:
-					best_dist = alignment
-					best_dir = test_dir
-			else:
-				return test_dir
-	return best_dir
 
 func _physics_process(delta: float) -> void:
 	patrol_timer  -= delta
@@ -138,12 +110,11 @@ func _physics_process(delta: float) -> void:
 	_drag_body(delta)
 	
 	# Clamp to map bounds
-	var map_width = 50 * 16  # MAP_WIDTH * TILE_SIZE
-	var map_height = 50 * 16
 	global_position.x = clamp(global_position.x, 8, map_bounds.x - 8)
 	global_position.y = clamp(global_position.y, 8, map_bounds.y - 8)
 
 	queue_redraw()
+
 
 #func _drag_body(delta: float) -> void:
 	## Body moves toward the average of the two planted hand positions
@@ -157,18 +128,12 @@ func _physics_process(delta: float) -> void:
 		#velocity = Vector2.ZERO
 	#move_and_slide()
 
-func _drag_body(delta: float) -> void:
+func _drag_body(_delta: float) -> void:
 	var mid = (left_planted + right_planted) * 0.5
 	var to_mid = mid - global_position
 	if to_mid.length() > 8.0:
-		var target_pos = global_position + to_mid.normalized() * min(to_mid.length() * 4.0, 100)
-		if _can_move_to(target_pos):
-			var speed = CHASE_SPEED if state == State.CHASE else PATROL_SPEED
-			velocity = to_mid.normalized() * min(to_mid.length() * 4.0, speed)
-		else:
-			velocity = Vector2.ZERO
-			if state == State.PATROL:
-				_pick_new_patrol_dir()
+		var speed = CHASE_SPEED if state == State.CHASE else PATROL_SPEED
+		velocity = to_mid.normalized() * min(to_mid.length() * 4.0, speed)
 	else:
 		velocity = Vector2.ZERO
 	move_and_slide()
@@ -261,11 +226,6 @@ func _update_steps(delta: float) -> void:
 	if state == State.CHASE and player != null:
 		move_dir = (player.global_position - global_position).normalized()
 	
-	if move_dir.length() > 0.1:
-		var test_pos = global_position + move_dir * 20.0
-		if not _can_move_to(test_pos):
-			move_dir = _find_valid_direction()
-	
 	if move_dir.length() < 0.1:
 		return
 
@@ -337,22 +297,34 @@ func _aim_arm(upper: Bone2D, lower: Bone2D, target_local: Vector2, bend_dir: flo
 	var elbow_pos = upper_origin + Vector2(cos(upper.rotation), sin(upper.rotation)) * upper_len
 	lower.rotation = (target_local - elbow_pos - upper_origin).angle() - upper.rotation
 
+#func _do_patrol() -> void:
+	#if patrol_timer <= 0.0:
+		#_pick_new_patrol_dir()
+#
+#func _pick_new_patrol_dir() -> void:
+	#patrol_timer = randf_range(2.0, 4.0)
+	#if randf() < 0.2:
+		#patrol_dir = Vector2.ZERO
+	#else:
+		#var angle = randf() * TAU
+		#var test_dir = Vector2(cos(angle), sin(angle))
+		#var test_pos = global_position + test_dir * 40.0
+		#if _can_move_to(test_pos):
+			#patrol_dir = test_dir
+		#else:
+			#patrol_dir = _find_valid_direction()
+
 func _do_patrol() -> void:
 	if patrol_timer <= 0.0:
 		_pick_new_patrol_dir()
 
 func _pick_new_patrol_dir() -> void:
-	patrol_timer = randf_range(2.0, 4.0)
-	if randf() < 0.2:
+	patrol_timer = randf_range(3.0, 6.0)
+	if randf() < 0.1:
 		patrol_dir = Vector2.ZERO
-	else:
-		var angle = randf() * TAU
-		var test_dir = Vector2(cos(angle), sin(angle))
-		var test_pos = global_position + test_dir * 40.0
-		if _can_move_to(test_pos):
-			patrol_dir = test_dir
-		else:
-			patrol_dir = _find_valid_direction()
+		return
+	var angle = randf() * TAU
+	patrol_dir = Vector2(cos(angle), sin(angle))
 
 func _check_sight() -> void:
 	if player == null: return
@@ -372,11 +344,7 @@ func _check_lost_sight() -> void:
 
 func _do_chase() -> void:
 	if player == null: return
-	var dir = (player.global_position - global_position).normalized()
-	var test_pos = global_position + dir * 30.0
-	if not _can_move_to(test_pos):
-		dir = _find_valid_direction()
-	patrol_dir = dir
+	patrol_dir = (player.global_position - global_position).normalized()
 
 func _draw() -> void:
 	draw_circle(to_local(left_planted), 5.0, Color.RED)
@@ -398,24 +366,18 @@ func _check_sound() -> void:
 	var dist = global_position.distance_to(player.global_position)
 	var noise = player.noise_level
 	
-	print("SOUND CHECK — noise: ", noise, " dist: ", dist, " can_hear: ", can_hear)
-	
 	var hear_range : float = 0.0
 	if noise >= 70.0:
 		hear_range = HEAR_RANGE_RUN
-		print("Player is RUNNING — hear range: ", hear_range)
 	elif noise >= 20.0:
 		hear_range = HEAR_RANGE_WALK
-		print("Player is WALKING — hear range: ", hear_range)
 	else:
-		print("Player is SILENT — not detectable")
 		return
 	
 	if dist <= hear_range:
-		print(">>> MOMO HEARD PLAYER — switching to CHASE")
 		state = State.CHASE
 	else:
-		print("Player too far to hear — dist: ", dist, " need: ", hear_range)
+		return
 
 func _do_investigate() -> void:
 	investigate_timer -= get_physics_process_delta_time()

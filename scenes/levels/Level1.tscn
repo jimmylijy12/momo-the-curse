@@ -372,5 +372,5 @@ color = Color(0.14067128, 0.14064962, 0.20301631, 1)
 
 [node name="Torches" type="Node2D" parent="." unique_id=355652455]
 
-[node name="LevelGeneraator" type="Node2D" parent="." unique_id=750854912]
+[node name="LevelGenerator" type="Node2D" parent="." unique_id=750854912]
 script = ExtResource("10_e5nfq")
