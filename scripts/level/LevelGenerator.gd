@@ -45,19 +45,19 @@ const MOSS_TILES = [
 ]
 
 const TILE_SIZE = 32
-# [map_w, map_h, min_rooms, max_rooms, batteries, torches, momos]
+# [map_w, map_h, min_rooms, max_rooms, batteries, torches, momos] rocks
 
 const MIN_ROOM_SIZE = 6
 const MAX_ROOM_SIZE = 12
 
 const LEVEL_CONFIGS = [
-	[35, 35, 4, 5, 2, 3, 1],  # Level 1 — 1120x1120px
-	[38, 38, 4, 6, 3, 3, 1],  # Level 2
-	[41, 41, 5, 6, 3, 4, 2],  # Level 3
-	[44, 44, 5, 7, 4, 4, 2],  # Level 4
-	[47, 47, 6, 7, 4, 5, 3],  # Level 5
-	[50, 50, 6, 8, 5, 5, 3],  # Level 6
-	[53, 53, 7, 8, 5, 6, 4],  # Level 7
+	[35, 35, 4, 5, 2, 3, 1, 2],  # Level 1 — 2 rocks
+	[38, 38, 4, 6, 3, 3, 1, 3],  # Level 2 — 3 rocks
+	[41, 41, 5, 6, 3, 4, 2, 3],  # Level 3 — 3 rocks
+	[44, 44, 5, 7, 4, 4, 2, 4],  # Level 4 — 4 rocks
+	[47, 47, 6, 7, 4, 5, 3, 4],  # Level 5 — 4 rocks
+	[50, 50, 6, 8, 5, 5, 3, 5],  # Level 6 — 5 rocks
+	[53, 53, 7, 8, 5, 6, 4, 5],  # Level 7 — 5 rocks
 ]
 
 
@@ -69,12 +69,14 @@ var battery_scene   = preload("res://scenes/interactables/Battery.tscn")
 var torch_scene     = preload("res://scenes/interactables/Torch.tscn")
 var exit_door_scene = preload("res://scenes/interactables/ExitDoor.tscn")
 var momo_scene      = preload("res://scenes/monsters/Momo.tscn")
+var rock_scene = preload("res://scenes/interactables/Rock.tscn")
 
 var rooms           : Array[Rect2i] = []
 var map_grid        : Array         = []
 var floor_positions : Array[Vector2i] = []
 
 var tilemap : TileMap
+
 
 func _ready() -> void:
 	tilemap = get_parent().get_node("TileMap")
@@ -119,7 +121,7 @@ func generate_level(lvl: int) -> void:
 	_place_decorations()
 
 	# Spawn entities
-	_spawn_entities(cfg[4], cfg[5], cfg[6])
+	_spawn_entities(cfg[4], cfg[5], cfg[6], cfg[7])
 	print("Rooms placed: ", rooms.size())
 	print("Floor tiles: ", floor_positions.size())
 
@@ -220,6 +222,20 @@ func _apply_to_tilemap() -> void:
 				WALL:
 					tilemap.set_cell(0, pos, 0, _get_wall_tile(x, y))
 
+#func _apply_to_tilemap() -> void:
+	#tilemap.clear()
+	#for y in range(map_height):
+		#for x in range(map_width):
+			#var pos = Vector2i(x, y)
+			#match map_grid[y][x]:
+				#EMPTY:
+					#pass  # Don't set anything — leave as void/black
+				#FLOOR:
+					#tilemap.set_cell(0, pos, 0, _get_floor_tile())
+				#WALL:
+					#tilemap.set_cell(0, pos, 0, _get_wall_tile(x, y))
+				
+
 func _get_floor_tile() -> Vector2i:
 	# Weighted — mostly plain tiles, occasionally decorated
 	var roll = randf()
@@ -280,7 +296,7 @@ func _place_decorations() -> void:
 	print("Decorations placed: ", count)
 
 # --- ENTITY SPAWNING ---
-func _spawn_entities(battery_count: int, torch_count: int, momo_count: int) -> void:
+func _spawn_entities(battery_count: int, torch_count: int, momo_count: int, rock_count: int) -> void:
 	var interactables = get_parent().get_node("Interactables")
 	var torches_node  = get_parent().get_node("Torches")
 	var monsters_node = get_parent().get_node("Monsters")
@@ -321,46 +337,96 @@ func _spawn_entities(battery_count: int, torch_count: int, momo_count: int) -> v
 		var torch = torch_scene.instantiate()
 		torch.global_position = _world(available.pop_back())
 		torches_node.add_child(torch)
+	
+	# Rocks — NEW
+	for i in range(min(rock_count, available.size())):
+		var rock = rock_scene.instantiate()
+		rock.global_position = _world(available.pop_back())
+		interactables.add_child(rock)
 
 	# Momos — spawn in rooms far from player
-	# Momos spawn far from player
-	var momo_positions = floor_positions.duplicate()
-	momo_positions.shuffle()
-	# Sort by distance from player — spawn furthest away
-	momo_positions.sort_custom(func(a, b):
-		return a.distance_to(Vector2i(rooms[0].get_center())) > \
-			b.distance_to(Vector2i(rooms[0].get_center()))
-	)
-
-	for i in range(min(momo_count, momo_positions.size())):
-		var momo = momo_scene.instantiate()
-		momo.global_position = _world(momo_positions[i])
-		momo.player = player
-		momo.map_bounds = Vector2(map_width * TILE_SIZE, map_height * TILE_SIZE)
+	# Momos — spawn only on floor tiles, far from player
+	var momo_spawned = 0
+	var momo_attempts = 0
+	while momo_spawned < momo_count and momo_attempts < 200:
+		momo_attempts += 1
+		var idx = randi() % floor_positions.size()
+		var pos = floor_positions[idx]
 		
-		match level_num:
-			1, 2:
-				momo.PATROL_SPEED = 35.0
-				momo.CHASE_SPEED  = 55.0
-				momo.SIGHT_RANGE  = 120.0
-				momo.can_hear     = false
-			3, 4:
-				momo.PATROL_SPEED = 40.0
-				momo.CHASE_SPEED  = 60.0
-				momo.SIGHT_RANGE  = 140.0
-				momo.can_hear     = true
-			5, 6:
-				momo.PATROL_SPEED = 45.0
-				momo.CHASE_SPEED  = 65.0
-				momo.SIGHT_RANGE  = 160.0
-				momo.can_hear     = true
-			7:
-				momo.PATROL_SPEED = 50.0
-				momo.CHASE_SPEED  = 75.0
-				momo.SIGHT_RANGE  = 200.0
-				momo.can_hear     = true
+		# Check distance from player
+		var player_grid = Vector2i(int(player.global_position.x / TILE_SIZE), int(player.global_position.y / TILE_SIZE))
+		var dist_from_player = pos.distance_to(player_grid)
 		
-		monsters_node.add_child(momo)
+		if dist_from_player > 10:  # At least 10 tiles away
+			var momo = momo_scene.instantiate()
+			momo.global_position = _world(pos)
+			momo.player = player
+			momo.map_bounds = Vector2(map_width * TILE_SIZE, map_height * TILE_SIZE)
+			
+			# Set difficulty
+			match level_num:
+				1, 2:
+					momo.PATROL_SPEED = 35.0
+					momo.CHASE_SPEED = 55.0
+					momo.SIGHT_RANGE = 120.0
+					momo.can_hear = false
+				3, 4:
+					momo.PATROL_SPEED = 40.0
+					momo.CHASE_SPEED = 60.0
+					momo.SIGHT_RANGE = 140.0
+					momo.can_hear = true
+				5, 6:
+					momo.PATROL_SPEED = 45.0
+					momo.CHASE_SPEED = 65.0
+					momo.SIGHT_RANGE = 160.0
+					momo.can_hear = true
+				7:
+					momo.PATROL_SPEED = 50.0
+					momo.CHASE_SPEED = 75.0
+					momo.SIGHT_RANGE = 200.0
+					momo.can_hear = true
+			
+			monsters_node.add_child(momo)
+			momo_spawned += 1
+	
+	## Momos spawn far from player
+	#var momo_positions = floor_positions.duplicate()
+	#momo_positions.shuffle()
+	## Sort by distance from player — spawn furthest away
+	#momo_positions.sort_custom(func(a, b):
+		#return a.distance_to(Vector2i(rooms[0].get_center())) > \
+			#b.distance_to(Vector2i(rooms[0].get_center()))
+	#)
+#
+	#for i in range(min(momo_count, momo_positions.size())):
+		#var momo = momo_scene.instantiate()
+		#momo.global_position = _world(momo_positions[i])
+		#momo.player = player
+		#momo.map_bounds = Vector2(map_width * TILE_SIZE, map_height * TILE_SIZE)
+		#
+		#match level_num:
+			#1, 2:
+				#momo.PATROL_SPEED = 35.0
+				#momo.CHASE_SPEED  = 55.0
+				#momo.SIGHT_RANGE  = 120.0
+				#momo.can_hear     = false
+			#3, 4:
+				#momo.PATROL_SPEED = 40.0
+				#momo.CHASE_SPEED  = 60.0
+				#momo.SIGHT_RANGE  = 140.0
+				#momo.can_hear     = true
+			#5, 6:
+				#momo.PATROL_SPEED = 45.0
+				#momo.CHASE_SPEED  = 65.0
+				#momo.SIGHT_RANGE  = 160.0
+				#momo.can_hear     = true
+			#7:
+				#momo.PATROL_SPEED = 50.0
+				#momo.CHASE_SPEED  = 75.0
+				#momo.SIGHT_RANGE  = 200.0
+				#momo.can_hear     = true
+		#
+		#monsters_node.add_child(momo)
 
 # --- HELPERS ---
 func _in_bounds(x: int, y: int) -> bool:

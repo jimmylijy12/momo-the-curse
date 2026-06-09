@@ -1,31 +1,38 @@
 extends CharacterBody2D
 
 # --- constants ---
-const WALK_SPEED    = 60.0
-const RUN_SPEED     = 110.0
-const WALK_NOISE    = 20.0
-const RUN_NOISE     = 70.0
-const IDLE_NOISE    = 0.0
-const SCENT_INTERVAL = 0.4   # seconds between scent drops
-const SCENT_LIFETIME = 6.0   # seconds before a scent node fades
+const WALK_SPEED     = 60.0
+const RUN_SPEED      = 110.0
+const WALK_NOISE     = 20.0
+const RUN_NOISE      = 70.0
+const IDLE_NOISE     = 0.0
+const SCENT_INTERVAL = 0.4
+const SCENT_LIFETIME = 6.0
+const WALK_STEP_INTERVAL = 0.35
+const RUN_STEP_INTERVAL  = 0.22
 
 # --- state ---
-var noise_level    : float = 0.0
-var is_in_shadow   : bool  = false
-var scent_timer    : float = 0.0
-
-# Add to existing variables
-var is_in_light : bool = false
+var noise_level : float = 0.0
+var is_in_shadow : bool = false
+var scent_timer : float = 0.0
+var step_timer  : float = 0.0
+var was_moving  : bool  = false
+var is_in_light : bool  = false
 var light_sources : Array[PointLight2D] = []
 
-# --- references ---
-@onready var scent_trail  = $ScentTrail
-@onready var noise_area   = $NoiseEmitter
-@onready var camera = $Camera2D
-@onready var sprite = $AnimatedSprite2D
-
-var last_input : Vector2 = Vector2.DOWN
 var held_torch = null
+var held_rock  = null
+var last_input : Vector2 = Vector2.DOWN
+
+# --- references ---
+@onready var scent_trail = $ScentTrail
+@onready var noise_area  = $NoiseEmitter
+@onready var camera      = $Camera2D
+@onready var sprite      = $AnimatedSprite2D
+@onready var step_player = $StepPlayer
+
+var footstep_sound = preload("res://assets/audio/footstep1.wav")
+var ScentMarker    = preload("res://scenes/player/ScentMarker.tscn")
 
 func _ready() -> void:
 	add_to_group("player")
@@ -34,16 +41,13 @@ func trigger_camera_shake(strength: float, decay: float = 8.0) -> void:
 	if camera.has_method("trigger_shake"):
 		camera.trigger_shake(strength, decay)
 
-# preload the scent marker scene (we'll create this next)
-var ScentMarker = preload("res://scenes/player/ScentMarker.tscn")
-
 func _physics_process(delta: float) -> void:
 	var input = Vector2(
 		Input.get_axis("ui_left", "ui_right"),
 		Input.get_axis("ui_up",   "ui_down")
 	).normalized()
 
-	var running = Input.is_action_pressed("shift")  # spacebar = run
+	var running = Input.is_action_pressed("shift")
 	var speed   = RUN_SPEED if running else WALK_SPEED
 
 	velocity = input * speed
@@ -51,11 +55,31 @@ func _physics_process(delta: float) -> void:
 
 	_update_noise(input, running)
 	_update_scent(delta)
+	_update_footsteps(delta, input, running)
 	_update_sprite(input)
 	_update_light_status()
 
+func _update_footsteps(delta: float, input: Vector2, running: bool) -> void:
+	var is_moving = input != Vector2.ZERO
+	if is_moving and not was_moving:
+		_play_footstep()
+	was_moving = is_moving
+	if not is_moving:
+		step_timer = 0.0
+		return
+	step_timer += delta
+	var interval = RUN_STEP_INTERVAL if running else WALK_STEP_INTERVAL
+	if step_timer >= interval:
+		step_timer = 0.0
+		_play_footstep()
+
+func _play_footstep() -> void:
+	step_player.stream = footstep_sound
+	step_player.pitch_scale = randf_range(0.92, 1.08)
+	step_player.volume_db = -12.0
+	step_player.play()
+
 func _update_light_status() -> void:
-	# Check if near any lit torch or in any light area
 	is_in_light = false
 	for light in light_sources:
 		if light.enabled:
@@ -77,8 +101,6 @@ func _update_noise(input: Vector2, running: bool) -> void:
 		noise_level = RUN_NOISE
 	else:
 		noise_level = WALK_NOISE
-
-	# resize the noise detection area to match noise level
 	var shape = noise_area.get_node("CollisionShape2D").shape
 	if shape is CircleShape2D:
 		shape.radius = noise_level
@@ -98,9 +120,7 @@ func _drop_scent() -> void:
 func _update_sprite(input: Vector2) -> void:
 	if input != Vector2.ZERO:
 		last_input = input
-
 	if input == Vector2.ZERO:
-		# Play correct idle based on last direction
 		if abs(last_input.y) >= abs(last_input.x):
 			if last_input.y >= 0:
 				sprite.play("idle_down")
@@ -118,9 +138,8 @@ func _update_sprite(input: Vector2) -> void:
 		else:
 			sprite.play("walk_side")
 			sprite.flip_h = input.x < 0
-		
+
 func caught() -> void:
-	# Freeze the game briefly
 	get_tree().paused = true
 	var jumpscare = preload("res://scenes/ui/Jumpscare.tscn").instantiate()
 	get_tree().root.add_child(jumpscare)
@@ -130,14 +149,14 @@ func caught() -> void:
 func _on_jumpscare_finished() -> void:
 	get_tree().change_scene_to_file("res://scenes/ui/GameOver.tscn")
 
-#func _input(event: InputEvent) -> void:
-	#if Input.is_action_just_pressed("interact"):
-		#if held_torch != null:
-			#held_torch._drop()
-			#held_torch = null
-
 func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("interact"):
 		if held_torch != null:
-			held_torch._on_interact()  # This will call _drop()
+			held_torch._on_interact()
 			held_torch = null
+		elif held_rock != null:
+			held_rock._on_interact()
+
+	if Input.is_action_just_pressed("throw_rock"):
+		if held_rock != null:
+			held_rock.throw_rock()

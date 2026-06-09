@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://di2as14ko0tt7" path="res://assets/sprites/Player_Texture.png" id="4_lvxji"]
 [ext_resource type="Texture2D" uid="uid://bicve2lkosrf4" path="res://assets/sprites/idle.png" id="5_0owmy"]
 [ext_resource type="Texture2D" uid="uid://cquy7d5tmvh4n" path="res://assets/sprites/walk.png" id="6_qek5x"]
+[ext_resource type="AudioStream" uid="uid://cl8dlu6yfmja3" path="res://assets/audio/footstep1.wav" id="7_0owmy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lvxji"]
 size = Vector2(8, 10)
@@ -205,3 +206,7 @@ texture = ExtResource("4_75vfm")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=164639059]
 sprite_frames = SubResource("SpriteFrames_j4nxn")
 animation = &"idle_down"
+
+[node name="StepPlayer" type="AudioStreamPlayer" parent="." unique_id=720206409]
+stream = ExtResource("7_0owmy")
+volume_db = 5.0
