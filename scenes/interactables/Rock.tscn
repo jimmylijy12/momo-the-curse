@@ -6,6 +6,7 @@
 [ext_resource type="AudioStream" uid="uid://bf8ya6433bgfe" path="res://assets/audio/drop.wav" id="4_nkuxk"]
 [ext_resource type="AudioStream" uid="uid://dr26fqlfaui7l" path="res://assets/audio/throw.wav" id="5_yaa1e"]
 [ext_resource type="AudioStream" uid="uid://brm4yiugip3sf" path="res://assets/audio/crack.wav" id="6_u2rg4"]
+[ext_resource type="Texture2D" uid="uid://di2as14ko0tt7" path="res://assets/sprites/Player_Texture.png" id="7_nkuxk"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_6q1vb"]
 radius = 4.0
@@ -24,7 +25,7 @@ offset_top = -15.0
 theme_override_font_sizes/font_size = 6
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1309423236]
-scale = Vector2(0.8, 0.8)
+scale = Vector2(0.7, 0.7)
 texture = ExtResource("2_tela7")
 
 [node name="PickupSound" type="AudioStreamPlayer" parent="." unique_id=1922779565]
@@ -38,3 +39,8 @@ stream = ExtResource("5_yaa1e")
 
 [node name="CrackSound" type="AudioStreamPlayer" parent="." unique_id=991710925]
 stream = ExtResource("6_u2rg4")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=8498003]
+scale = Vector2(0.05, 0.05)
+energy = 0.5
+texture = ExtResource("7_nkuxk")

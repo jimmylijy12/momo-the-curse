@@ -76,7 +76,7 @@ func _update_footsteps(delta: float, input: Vector2, running: bool) -> void:
 func _play_footstep() -> void:
 	step_player.stream = footstep_sound
 	step_player.pitch_scale = randf_range(0.92, 1.08)
-	step_player.volume_db = -12.0
+	step_player.volume_db = 0
 	step_player.play()
 
 func _update_light_status() -> void:

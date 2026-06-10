@@ -24,6 +24,8 @@ var map_bounds : Vector2 = Vector2(800, 800)
 @onready var lower_left  = $Skeleton2D/BodyBone/UpperArmBone/ForearmBone
 @onready var upper_right = $Skeleton2D/BodyBone/RightUpperArmBone
 @onready var lower_right = $Skeleton2D/BodyBone/RightUpperArmBone/ForearmBone
+@onready var step_sound = $StepSound
+
 
 # Each hand has: planted world position, is_planted, step timer
 var left_planted  : Vector2
@@ -37,7 +39,7 @@ var right_step_from: Vector2
 var left_step_to   : Vector2
 var right_step_to  : Vector2
 
-const STEP_DURATION = 0.2
+var STEP_DURATION = 0.2
 
 var use_left : bool = true
 var step_cooldown : float = 0.0
@@ -96,6 +98,12 @@ func _physics_process(delta: float) -> void:
 		State.INVESTIGATE:
 			_do_investigate()
 			_check_sight()
+	
+	# Speed up steps when chasing
+	if state == State.CHASE:
+		STEP_DURATION = 0.1
+	else:
+		STEP_DURATION = 0.2
 
 	# Smooth direction
 	if velocity.length() > 1.0:
@@ -266,6 +274,13 @@ func _trigger_step_shake() -> void:
 	
 	var intensity = 1.0 - (dist / SHAKE_MAX_DIST)
 	var strength = intensity * SHAKE_MAX_STRENGTH
+	
+	# Play drag sound — quieter when far away
+	if not step_sound.playing:
+		var volume = lerp(-6.0, 6.0, 1.0 - (dist / SHAKE_MAX_DIST))
+		step_sound.volume_db = volume
+		step_sound.pitch_scale = randf_range(0.9, 1.1) if state != State.CHASE else randf_range(1.4, 1.6)
+		step_sound.play()
 	
 	# Call the player's camera shake
 	player.trigger_camera_shake(strength, 10.0)

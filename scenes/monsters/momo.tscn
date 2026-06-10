@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://dekfmtdyi1lrm" path="res://assets/sprites/momo_arm.png" id="3_3knuy"]
 [ext_resource type="Texture2D" uid="uid://ce8ttf5x5wx1k" path="res://assets/sprites/momo_upperArm.png" id="4_2my2i"]
 [ext_resource type="Texture2D" uid="uid://sgx8qv8symn7" path="res://assets/sprites/momo_claw.png" id="5_fnd6p"]
+[ext_resource type="AudioStream" uid="uid://bdk3f5ltxu7we" path="res://assets/audio/momo_step.mp3" id="6_3knuy"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dinl8"]
 radius = 20.0
@@ -106,5 +107,8 @@ collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CatchZone" unique_id=1894925794]
 shape = SubResource("CircleShape2D_4wg1p")
+
+[node name="StepSound" type="AudioStreamPlayer" parent="." unique_id=424203099]
+stream = ExtResource("6_3knuy")
 
 [connection signal="body_entered" from="CatchZone" to="." method="_on_catch_zone_body_entered"]

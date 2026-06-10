@@ -16,20 +16,22 @@ var typing_done   : bool   = false
 var can_continue  : bool   = false
 var waiting       : bool   = false
 var scene_changing : bool  = false  # prevents double trigger
+var setup_done : bool = false
 
 const TYPE_SPEED : float = 0.01
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	await get_tree().create_timer(0.3).timeout
+	await get_tree().create_timer(0.1).timeout
 	setup(GameState.current_level, 7, _get_lines_for_level(GameState.current_level))
+	setup_done = true
 
 func _get_lines_for_level(lvl: int) -> Array:
 	match lvl:
 		1:
 			return [
-				"► MOMO CAN [color=#c0392b]MOVE[/color]",
-				"► MOMO CAN [color=#c0392b]SEE[/color]",
+				"► MOMO can [color=#c0392b]MOVE[/color]",
+				"► MOMO can [color=#c0392b]SEE[/color]",
 				"► COLLECT [color=#e8a020]3 BATTERIES[/color]",
 				"► REACH THE [color=#d4d4e0]EXIT[/color]"
 			]
@@ -178,6 +180,9 @@ func _input(event: InputEvent) -> void:
 	if scene_changing:
 		return
 	
+	if not setup_done:
+		return
+		
 	if not typing_done:
 		# Skip typing — show all lines instantly
 		_skip_typing()
@@ -188,6 +193,11 @@ func _input(event: InputEvent) -> void:
 		get_tree().change_scene_to_file("res://scenes/levels/Level1.tscn")
 
 func _skip_typing() -> void:
+	# Stop typing process
+	typing_done = true
+	waiting = false
+	current_label = null
+	
 	for child in lines_container.get_children():
 		child.queue_free()
 	
