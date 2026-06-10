@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://bu46cgolglv87" path="res://scripts/interactables/Torch.gd" id="1_vyxd1"]
 [ext_resource type="Texture2D" uid="uid://c4025dawf31vp" path="res://assets/sprites/Torch Animated.png" id="2_wjxuq"]
 [ext_resource type="Texture2D" uid="uid://bvftqoyalcnf2" path="res://assets/sprites/Torch_Texture.png" id="2_y44f2"]
+[ext_resource type="AudioStream" uid="uid://gjadj62r7wir" path="res://assets/audio/pickup.wav" id="4_81m1a"]
+[ext_resource type="AudioStream" uid="uid://bf8ya6433bgfe" path="res://assets/audio/drop.wav" id="5_jxjs2"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_gd7pc"]
 
@@ -113,3 +115,9 @@ theme_override_font_sizes/font_size = 6
 scale = Vector2(0.3, 0.3)
 sprite_frames = SubResource("SpriteFrames_plgfu")
 animation = &"lit"
+
+[node name="PickupSound" type="AudioStreamPlayer" parent="." unique_id=1890034091]
+stream = ExtResource("4_81m1a")
+
+[node name="DropSound" type="AudioStreamPlayer" parent="." unique_id=207386639]
+stream = ExtResource("5_jxjs2")

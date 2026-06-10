@@ -364,7 +364,7 @@ position = Vector2(782, 122)
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1206918110]
 stream = ExtResource("8_brv20")
-volume_db = 1.0
+volume_db = -2.0
 autoplay = true
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=874142851]

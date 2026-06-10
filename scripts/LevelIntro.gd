@@ -96,22 +96,25 @@ func _start_next_line() -> void:
 	if current_line >= lines_data.size():
 		typing_done = true
 		press_label.visible = true
-		# Small delay before allowing input so last char registers
 		await get_tree().create_timer(0.5).timeout
 		can_continue = true
 		return
 
 	current_label = RichTextLabel.new()
 	current_label.bbcode_enabled = true
-	current_label.fit_content = true
+	current_label.fit_content = false          # CHANGED: was true
 	current_label.scroll_active = false
-	current_label.custom_minimum_size = Vector2(300, 16)
+	current_label.custom_minimum_size = Vector2(300, 10)  # CHANGED: was 16, now 10
+	current_label.size = Vector2(300, 10)      # ADDED: fixed size
+	current_label.clip_contents = false        # ADDED
 	current_label.text = ""
 
 	var font = load("res://assets/fonts/VCR_OSD_MONO_1.001.ttf")
 	current_label.add_theme_font_override("normal_font", font)
 	current_label.add_theme_font_size_override("normal_font_size", 6)
 	current_label.add_theme_color_override("default_color", Color("#d4d4e0"))
+	current_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	current_label.autowrap_mode = TextServer.AUTOWRAP_WORD
 
 	lines_container.add_child(current_label)
 	current_char = 0
@@ -185,25 +188,27 @@ func _input(event: InputEvent) -> void:
 		get_tree().change_scene_to_file("res://scenes/levels/Level1.tscn")
 
 func _skip_typing() -> void:
-	# Clear existing labels
 	for child in lines_container.get_children():
 		child.queue_free()
 	
-	# Show all lines instantly
 	for line in lines_data:
 		var label = RichTextLabel.new()
 		label.bbcode_enabled = true
-		label.fit_content = true
+		label.fit_content = false          # CHANGED: was true
 		label.scroll_active = false
-		label.custom_minimum_size = Vector2(300, 16)
+		label.custom_minimum_size = Vector2(300, 10)  # CHANGED: was 16
+		label.size = Vector2(300, 10)      # ADDED
+		label.clip_contents = false        # ADDED
 		label.text = line
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		label.autowrap_mode = TextServer.AUTOWRAP_WORD
+		
 		var font = load("res://assets/fonts/VCR_OSD_MONO_1.001.ttf")
 		label.add_theme_font_override("normal_font", font)
 		label.add_theme_font_size_override("normal_font_size", 6)
 		label.add_theme_color_override("default_color", Color("#d4d4e0"))
 		lines_container.add_child(label)
 	
-	# Stop typing and allow continue
 	typing_done = true
 	waiting = false
 	current_label = null

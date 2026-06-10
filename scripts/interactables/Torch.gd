@@ -21,6 +21,7 @@ func _on_interact() -> void:
 		_pick_up()
 
 func _pick_up() -> void:
+	$PickupSound.play()
 	is_carried = true
 	player = get_tree().current_scene.get_node("Player")
 	player.held_torch = self
@@ -37,6 +38,7 @@ func _pick_up() -> void:
 	$CollisionShape2D.disabled = true
 
 func _drop() -> void:
+	$DropSound.play()
 	is_carried = false
 
 	var level = get_tree().current_scene

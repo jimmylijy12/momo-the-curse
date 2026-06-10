@@ -23,6 +23,7 @@ func _on_interact() -> void:
 		_pick_up()
 
 func _pick_up() -> void:
+	$PickupSound.play()
 	is_carried = true
 	player_ref = get_tree().current_scene.get_node("Player")
 	player_ref.held_rock = self
@@ -36,6 +37,7 @@ func _pick_up() -> void:
 		$PromptLabel.visible = false
 
 func throw_rock() -> void:
+	$ThrowSound.play()
 	if not is_carried or is_flying:
 		return
 
@@ -67,6 +69,7 @@ func _physics_process(delta: float) -> void:
 		_land()
 
 func _land() -> void:
+	$CrackSound.play()
 	is_flying = false
 	fly_speed = 300.0
 
@@ -96,6 +99,7 @@ func _update_progress(ratio: float) -> void:
 	pass
 
 func _put_down() -> void:
+	$DropSound.play()
 	is_carried = false
 
 	var level = get_tree().current_scene

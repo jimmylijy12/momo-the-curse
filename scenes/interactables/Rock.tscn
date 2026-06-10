@@ -1,7 +1,11 @@
 [gd_scene format=3 uid="uid://bwpcjae7dt0p2"]
 
-[ext_resource type="Script" path="res://scripts/interactables/Rock.gd" id="1_12g8h"]
+[ext_resource type="Script" uid="uid://chytlgyhcciyl" path="res://scripts/interactables/Rock.gd" id="1_12g8h"]
 [ext_resource type="Texture2D" uid="uid://by5hl1b3ompyh" path="res://assets/sprites/rock.png" id="2_tela7"]
+[ext_resource type="AudioStream" uid="uid://gjadj62r7wir" path="res://assets/audio/pickup.wav" id="3_cliys"]
+[ext_resource type="AudioStream" uid="uid://bf8ya6433bgfe" path="res://assets/audio/drop.wav" id="4_nkuxk"]
+[ext_resource type="AudioStream" uid="uid://dr26fqlfaui7l" path="res://assets/audio/throw.wav" id="5_yaa1e"]
+[ext_resource type="AudioStream" uid="uid://brm4yiugip3sf" path="res://assets/audio/crack.wav" id="6_u2rg4"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_6q1vb"]
 radius = 4.0
@@ -22,3 +26,15 @@ theme_override_font_sizes/font_size = 6
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1309423236]
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("2_tela7")
+
+[node name="PickupSound" type="AudioStreamPlayer" parent="." unique_id=1922779565]
+stream = ExtResource("3_cliys")
+
+[node name="DropSound" type="AudioStreamPlayer" parent="." unique_id=489528465]
+stream = ExtResource("4_nkuxk")
+
+[node name="ThrowSound" type="AudioStreamPlayer" parent="." unique_id=2002260560]
+stream = ExtResource("5_yaa1e")
+
+[node name="CrackSound" type="AudioStreamPlayer" parent="." unique_id=991710925]
+stream = ExtResource("6_u2rg4")
