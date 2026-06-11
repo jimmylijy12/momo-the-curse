@@ -12,6 +12,8 @@ const WALK_STEP_INTERVAL = 0.35
 const RUN_STEP_INTERVAL  = 0.22
 
 # --- state ---
+const DROP_DISTANCE  : float = 22.0
+const THROW_DISTANCE : float = 90.0   # approx rock landing dist
 var noise_level : float = 0.0
 var is_in_shadow : bool = false
 var scent_timer : float = 0.0
@@ -22,7 +24,7 @@ var light_sources : Array[PointLight2D] = []
 
 var held_torch = null
 var held_rock  = null
-var held_fuel = null 
+var held_fuel = null
 var last_input : Vector2 = Vector2.DOWN
 
 # --- references ---
@@ -31,6 +33,7 @@ var last_input : Vector2 = Vector2.DOWN
 @onready var camera      = $Camera2D
 @onready var sprite      = $AnimatedSprite2D
 @onready var step_player = $StepPlayer
+@onready var placement_indicator = $PlacementIndicator
 
 var footstep_sound = preload("res://assets/audio/footstep1.wav")
 var ScentMarker    = preload("res://scenes/player/ScentMarker.tscn")
@@ -59,6 +62,7 @@ func _physics_process(delta: float) -> void:
 	_update_footsteps(delta, input, running)
 	_update_sprite(input)
 	_update_light_status()
+	_update_placement_indicator()
 
 func _update_footsteps(delta: float, input: Vector2, running: bool) -> void:
 	var is_moving = input != Vector2.ZERO
@@ -165,3 +169,17 @@ func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("throw_rock"):
 		if held_rock != null:
 			held_rock.throw_rock()
+
+func get_facing_direction() -> Vector2:
+	return last_input.normalized() if last_input.length() > 0.0 else Vector2.DOWN
+func _update_placement_indicator() -> void:
+	if placement_indicator == null: return
+	var facing : Vector2 = get_facing_direction()
+	var drop_local : Vector2 = facing * DROP_DISTANCE
+	if held_rock != null and not held_rock.is_flying:
+		var throw_local := facing * THROW_DISTANCE
+		placement_indicator.show_drop_and_throw(drop_local, throw_local)
+	elif held_torch != null or held_fuel != null:
+		placement_indicator.show_drop(drop_local)
+	else:
+		placement_indicator.hide_indicator()

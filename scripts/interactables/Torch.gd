@@ -21,6 +21,9 @@ func _on_interact() -> void:
 		_pick_up()
 
 func _pick_up() -> void:
+	var p = get_tree().current_scene.get_node("Player")
+	if p.held_rock != null or p.held_torch != null or p.held_fuel != null:
+		return
 	$PickupSound.play()
 	is_carried = true
 	player = get_tree().current_scene.get_node("Player")
@@ -42,10 +45,13 @@ func _drop() -> void:
 	is_carried = false
 
 	var level = get_tree().current_scene
+	var facing   : Vector2 = player.get_facing_direction()
+	var drop_pos : Vector2 = player.global_position + facing * 22.0
 	player.remove_child(self)
 	level.add_child(self)
 
-	global_position = player.global_position + Vector2(20, 0)
+	#global_position = player.global_position + Vector2(20, 0)
+	global_position = drop_pos
 	$CollisionShape2D.disabled = false
 
 	# Re-add prompt

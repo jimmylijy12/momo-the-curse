@@ -23,6 +23,9 @@ func _on_interact() -> void:
 		_pick_up()
 
 func _pick_up() -> void:
+	var p = get_tree().current_scene.get_node("Player")
+	if p.held_rock != null or p.held_torch != null or p.held_fuel != null:
+		return
 	$PickupSound.play()
 	is_carried = true
 	player_ref = get_tree().current_scene.get_node("Player")
@@ -47,12 +50,13 @@ func throw_rock() -> void:
 
 	# Detach from player and add to level
 	var level = get_tree().current_scene
+	direction = player_ref.get_facing_direction()
 	player_ref.remove_child(self)
 	level.add_child(self)
 	global_position = player_ref.global_position
 
 	# Throw in direction player is facing
-	direction = player_ref.last_input if player_ref.last_input.length() > 0 else Vector2.DOWN
+	#direction = player_ref.last_input if player_ref.last_input.length() > 0 else Vector2.DOWN
 	player_ref.held_rock = null
 	player_ref = null
 
@@ -103,10 +107,13 @@ func _put_down() -> void:
 	is_carried = false
 
 	var level = get_tree().current_scene
+	var facing   : Vector2 = player_ref.get_facing_direction()
+	var drop_pos : Vector2 = player_ref.global_position + facing * 22.0
 	player_ref.remove_child(self)
 	level.add_child(self)
 
-	global_position = player_ref.global_position + Vector2(20, 0)
+	#global_position = player_ref.global_position + Vector2(20, 0)
+	global_position = drop_pos
 	player_ref.held_rock = null
 	player_ref = null
 

@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://bicve2lkosrf4" path="res://assets/sprites/idle.png" id="5_0owmy"]
 [ext_resource type="Texture2D" uid="uid://cquy7d5tmvh4n" path="res://assets/sprites/walk.png" id="6_qek5x"]
 [ext_resource type="AudioStream" uid="uid://cl8dlu6yfmja3" path="res://assets/audio/footstep1.wav" id="7_0owmy"]
+[ext_resource type="Script" uid="uid://dfd5nilwr0fe8" path="res://scripts/PlacementIndicator.gd" id="8_qek5x"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lvxji"]
 size = Vector2(8, 10)
@@ -210,3 +211,6 @@ animation = &"idle_down"
 [node name="StepPlayer" type="AudioStreamPlayer" parent="." unique_id=720206409]
 stream = ExtResource("7_0owmy")
 volume_db = 20.0
+
+[node name="PlacementIndicator" type="Node2D" parent="." unique_id=2052222572]
+script = ExtResource("8_qek5x")

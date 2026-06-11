@@ -18,7 +18,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 GameState="*uid://bgu41o3db2da3"
-AudioManager="*uid://jdnc2u3rf0fy"
+AudioManager="*res://scripts/AudioManager.gd"
 
 [display]
 
