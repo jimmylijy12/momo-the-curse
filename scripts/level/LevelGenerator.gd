@@ -50,16 +50,20 @@ const TILE_SIZE = 32
 const MIN_ROOM_SIZE = 6
 const MAX_ROOM_SIZE = 12
 
+# [map_w, map_h, min_rooms, max_rooms, batteries, torches, momos, rocks, fuel_count, has_generator]
 const LEVEL_CONFIGS = [
-	[35, 35, 4, 5, 2, 3, 1, 2],  # Level 1 — 2 rocks
-	[38, 38, 4, 6, 3, 3, 1, 3],  # Level 2 — 3 rocks
-	[41, 41, 5, 6, 3, 4, 2, 3],  # Level 3 — 3 rocks
-	[44, 44, 5, 7, 4, 4, 2, 4],  # Level 4 — 4 rocks
-	[47, 47, 6, 7, 4, 5, 3, 4],  # Level 5 — 4 rocks
-	[50, 50, 6, 8, 5, 5, 3, 5],  # Level 6 — 5 rocks
-	[53, 53, 7, 8, 5, 6, 4, 5],  # Level 7 — 5 rocks
+	[35, 35, 4, 5, 2, 5, 1, 4, 3, true],   # Level 1
+	[38, 38, 4, 6, 3, 5, 1, 5, 0, false],   # Level 2 — sound detection starts
+	[41, 41, 5, 6, 3, 6, 2, 5, 1, true],   # Level 3
+	[44, 44, 5, 7, 4, 6, 2, 6, 3, true],    # Level 4 — fuel objective starts
+	[47, 47, 6, 7, 4, 7, 3, 6, 3, true],    # Level 5
+	[50, 50, 6, 8, 5, 7, 3, 7, 5, true],    # Level 6
+	[53, 53, 7, 8, 5, 8, 4, 7, 6, true],    # Level 7
 ]
 
+
+var fuel_scene = preload("res://scenes/interactables/Fuel.tscn")
+var generator_scene = preload("res://scenes/interactables/Generator.tscn")
 
 var level_num  : int = 1
 var map_width  : int = 40
@@ -121,7 +125,7 @@ func generate_level(lvl: int) -> void:
 	_place_decorations()
 
 	# Spawn entities
-	_spawn_entities(cfg[4], cfg[5], cfg[6], cfg[7])
+	_spawn_entities(cfg[4], cfg[5], cfg[6], cfg[7], cfg[8], cfg[9])
 	print("Rooms placed: ", rooms.size())
 	print("Floor tiles: ", floor_positions.size())
 
@@ -296,7 +300,8 @@ func _place_decorations() -> void:
 	print("Decorations placed: ", count)
 
 # --- ENTITY SPAWNING ---
-func _spawn_entities(battery_count: int, torch_count: int, momo_count: int, rock_count: int) -> void:
+func _spawn_entities(battery_count: int, torch_count: int, momo_count: int, rock_count: int,
+fuel_count: int, has_generator: bool) -> void:
 	var interactables = get_parent().get_node("Interactables")
 	var torches_node  = get_parent().get_node("Torches")
 	var monsters_node = get_parent().get_node("Monsters")
@@ -322,9 +327,19 @@ func _spawn_entities(battery_count: int, torch_count: int, momo_count: int, rock
 
 	# Exit in last room center
 	var exit = exit_door_scene.instantiate()
-	exit.global_position = _world(rooms[rooms.size()-1].get_center()) \
+	var exit_pos = _world(rooms[rooms.size()-1].get_center()) \
 		if rooms.size() > 1 else _world(available.pop_back())
+	exit.global_position = exit_pos
 	interactables.add_child(exit)
+	
+	# REMOVE positions near exit from available pool
+	var exit_grid = Vector2i(int(exit_pos.x / TILE_SIZE), int(exit_pos.y / TILE_SIZE))
+	var to_remove : Array[Vector2i] = []
+	for pos in available:
+		if pos.distance_to(exit_grid) < 5:  # 5 tiles minimum distance
+			to_remove.append(pos)
+	for pos in to_remove:
+		available.erase(pos)
 
 	# Batteries
 	for i in range(min(battery_count, available.size())):
@@ -343,6 +358,39 @@ func _spawn_entities(battery_count: int, torch_count: int, momo_count: int, rock
 		var rock = rock_scene.instantiate()
 		rock.global_position = _world(available.pop_back())
 		interactables.add_child(rock)
+	
+	# Spawn fuel canisters
+	for i in range(min(fuel_count, available.size())):
+		var fuel = fuel_scene.instantiate()
+		fuel.global_position = _world(available.pop_back())
+		interactables.add_child(fuel)
+	
+	# Spawn generator in a room far from player
+	#if has_generator:
+		#var generator = generator_scene.instantiate()
+		## Place in last room or far from player
+		#var gen_pos = _world(rooms[rooms.size() - 1].get_center()) if rooms.size() > 1 else _world(available.pop_back())
+		#generator.global_position = gen_pos
+		#interactables.add_child(generator)
+		## Connect fuel delivered signal
+		#generator.fuel_delivered.connect(_on_generator_fueled)
+	
+	# Spawn generator far from exit
+	if has_generator:
+		var generator = generator_scene.instantiate()
+		# Find position farthest from exit
+		var best_pos = available[0]
+		var best_dist = 0.0
+		for pos in available:
+			var dist = pos.distance_to(exit_grid)
+			if dist > best_dist:
+				best_dist = dist
+				best_pos = pos
+		
+		generator.global_position = _world(best_pos)
+		available.erase(best_pos)
+		interactables.add_child(generator)
+		generator.fuel_delivered.connect(_on_generator_fueled)
 
 	# Momos — spawn in rooms far from player
 	# Momos — spawn only on floor tiles, far from player
@@ -365,12 +413,12 @@ func _spawn_entities(battery_count: int, torch_count: int, momo_count: int, rock
 			
 			# Set difficulty
 			match level_num:
-				1, 2:
+				1:
 					momo.PATROL_SPEED = 35.0
 					momo.CHASE_SPEED = 55.0
 					momo.SIGHT_RANGE = 120.0
 					momo.can_hear = false
-				3, 4:
+				2, 3, 4:
 					momo.PATROL_SPEED = 40.0
 					momo.CHASE_SPEED = 60.0
 					momo.SIGHT_RANGE = 140.0
@@ -427,6 +475,15 @@ func _spawn_entities(battery_count: int, torch_count: int, momo_count: int, rock
 				#momo.can_hear     = true
 		#
 		#monsters_node.add_child(momo)
+func _on_generator_fueled() -> void:
+	# Open exit door when generator is fueled
+	for door in get_parent().get_node("Interactables").get_children():
+		if door.is_in_group("exit_door"):
+			door.open_door()
+	
+	var hud = get_parent().get_node("HUD")
+	if hud:
+		hud.show_status("GENERATOR ONLINE — EXIT OPEN")
 
 # --- HELPERS ---
 func _in_bounds(x: int, y: int) -> bool:

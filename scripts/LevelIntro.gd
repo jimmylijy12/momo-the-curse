@@ -30,9 +30,9 @@ func _get_lines_for_level(lvl: int) -> Array:
 	match lvl:
 		1:
 			return [
-				"► MOMO can [color=#c0392b]MOVE[/color]",
+				"► MOMO [color=#c0392b]HAUNTS you[/color]",
 				"► MOMO can [color=#c0392b]SEE[/color]",
-				"► COLLECT [color=#e8a020]3 BATTERIES[/color]",
+				"► COLLECT [color=#e8a020]2 BATTERIES[/color]",
 				"► REACH THE [color=#d4d4e0]EXIT[/color]"
 			]
 		2:
@@ -113,7 +113,7 @@ func _start_next_line() -> void:
 
 	var font = load("res://assets/fonts/VCR_OSD_MONO_1.001.ttf")
 	current_label.add_theme_font_override("normal_font", font)
-	current_label.add_theme_font_size_override("normal_font_size", 6)
+	current_label.add_theme_font_size_override("normal_font_size", 5)
 	current_label.add_theme_color_override("default_color", Color("#d4d4e0"))
 	current_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	current_label.autowrap_mode = TextServer.AUTOWRAP_WORD
@@ -215,7 +215,7 @@ func _skip_typing() -> void:
 		
 		var font = load("res://assets/fonts/VCR_OSD_MONO_1.001.ttf")
 		label.add_theme_font_override("normal_font", font)
-		label.add_theme_font_size_override("normal_font_size", 6)
+		label.add_theme_font_size_override("normal_font_size", 5)
 		label.add_theme_color_override("default_color", Color("#d4d4e0"))
 		lines_container.add_child(label)
 	

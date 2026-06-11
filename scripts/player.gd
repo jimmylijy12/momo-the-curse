@@ -22,6 +22,7 @@ var light_sources : Array[PointLight2D] = []
 
 var held_torch = null
 var held_rock  = null
+var held_fuel = null 
 var last_input : Vector2 = Vector2.DOWN
 
 # --- references ---
@@ -156,6 +157,10 @@ func _input(event: InputEvent) -> void:
 			held_torch = null
 		elif held_rock != null:
 			held_rock._on_interact()
+			held_rock = null
+		elif held_fuel != null:
+			held_fuel._on_interact()  # Drop fuel
+			held_fuel = null
 
 	if Input.is_action_just_pressed("throw_rock"):
 		if held_rock != null:

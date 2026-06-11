@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://lh4fewgf5dkq" path="res://assets/sprites/battery.png" id="2_pdg7b"]
 [ext_resource type="Texture2D" uid="uid://di2as14ko0tt7" path="res://assets/sprites/Player_Texture.png" id="3_be0ol"]
 [ext_resource type="AudioStream" uid="uid://5efu12ahubk1" path="res://assets/audio/battery_sound.wav" id="4_if6ku"]
+[ext_resource type="AudioStream" uid="uid://ctud8vwyqpuc2" path="res://assets/audio/success.wav" id="5_cith6"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ijg2u"]
 radius = 20.0
@@ -50,3 +51,6 @@ texture = ExtResource("3_be0ol")
 
 [node name="ActivateSound" type="AudioStreamPlayer" parent="." unique_id=1265119774]
 stream = ExtResource("4_if6ku")
+
+[node name="SuccessSound" type="AudioStreamPlayer" parent="." unique_id=1902889935]
+stream = ExtResource("5_cith6")

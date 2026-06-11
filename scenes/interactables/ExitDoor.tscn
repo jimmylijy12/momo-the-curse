@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bb6asuiu8s3u5"]
 
 [ext_resource type="Script" uid="uid://brclbvki2np3n" path="res://scripts/ExitDoor.gd" id="1_4utey"]
+[ext_resource type="AudioStream" uid="uid://bfiw68v1fcp66" path="res://assets/audio/door.wav" id="2_iltp3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yyf2v"]
 size = Vector2(16, 16)
@@ -13,9 +14,8 @@ script = ExtResource("1_4utey")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1111334269]
 shape = SubResource("RectangleShape2D_yyf2v")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1667261804]
-offset_left = -8.0
-offset_top = -8.0
-offset_right = 8.0
-offset_bottom = 8.0
-color = Color(0.83137256, 0.83137256, 0.8784314, 1)
+[node name="SuccessSound" type="AudioStreamPlayer" parent="." unique_id=487955326]
+stream = ExtResource("2_iltp3")
+
+[node name="DoorSprite" type="Sprite2D" parent="." unique_id=1608753151]
+scale = Vector2(0.1, 0.1)

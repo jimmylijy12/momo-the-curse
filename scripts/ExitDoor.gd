@@ -1,11 +1,22 @@
 extends Area2D
 
 var is_open : bool = false
+@onready var success_sound = $SuccessSound
+@onready var door_sprite = $DoorSprite
+
+# Preload both door textures
+var closed_texture = preload("res://assets/sprites/interactables/trapdoor_closed.png")
+var open_texture = preload("res://assets/sprites/interactables/trapdoor_open.png")
+
+func _ready() -> void:
+	# Start with closed door
+	door_sprite.texture = closed_texture
 
 func open_door() -> void:
+	success_sound.play()
 	is_open = true
-	# Flash the door color to show it opened
-	$ColorRect.color = Color("#e8a020")
+	# Swap to open door sprite
+	door_sprite.texture = open_texture
 	body_entered.connect(_on_body_entered)
 
 func _on_body_entered(body: Node2D) -> void:

@@ -24,14 +24,27 @@ func _on_interaction_cancelled() -> void:
 
 func _on_interact() -> void:
 	activate_sound.stop()
-	# Briefly spike the player's noise level
+	AudioManager.play_sound(preload("res://assets/audio/success.wav"))
+	
+	# Alert nearby Momos to investigate battery location
+	_alert_momos()
+	
 	var player = get_tree().get_first_node_in_group("player")
 	if player:
-		player.noise_level = 100.0  # loud activation noise
+		player.noise_level = 100.0
 		await get_tree().create_timer(0.5).timeout
-		# noise_level returns to normal automatically next frame
+	
 	collected.emit()
 	queue_free()
+
+func _alert_momos() -> void:
+	const BATTERY_SOUND_RANGE = 500.0  # Adjust this to whatever range you want
+	
+	for momo in get_tree().get_nodes_in_group("momo"):
+		var dist = global_position.distance_to(momo.global_position)
+		if dist <= BATTERY_SOUND_RANGE:
+			momo.investigate(global_position)
+			print("Battery alerted Momo at distance: ", dist)
 
 func _show_prompt() -> void:
 	if prompt_label:

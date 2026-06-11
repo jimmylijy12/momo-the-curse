@@ -1,8 +1,41 @@
 extends CanvasLayer
 
-@onready var battery_label = $Control/BatteryLabel
-@onready var status_label  = $Control/StatusLabel
+@onready var battery_label  = $Control/BatteryLabel
+@onready var status_label   = $Control/StatusLabel
+@onready var eye_icon       = $Control/DetectionIcons/EyeIcon
+@onready var speaker_icon   = $Control/DetectionIcons/SpeakerIcon
 
+var momo : Node = null
+var player : Node = null
+
+func _ready() -> void:
+	# Grab references once the scene is ready
+	await get_tree().process_frame
+	player = get_tree().get_first_node_in_group("player")
+	var momos = get_tree().get_nodes_in_group("momo")
+	if momos.size() > 0:
+		momo = momos[0]
+
+func _process(_delta: float) -> void:
+	if momo == null or player == null:
+		return
+
+	# Eye icon — active (white) when momo is chasing
+	if momo.state == momo.State.CHASE:
+		eye_icon.frame = 1      # top-right = white eye
+	else:
+		eye_icon.frame = 0      # top-left  = grey eye
+
+	# Speaker icon — active (white) when player is making noise
+	if player.noise_level >= 20.0:
+		speaker_icon.frame = 3  # bottom-right = white speaker
+	else:
+		speaker_icon.frame = 2  # bottom-left  = grey speaker
+	
+	# Fuel status
+	var generator = get_tree().current_scene.get_node_or_null("Interactables/Generator")
+	if generator:
+		status_label.text = "FUEL: " + str(generator.fuel_count) + "/" + str(generator.fuel_needed)
 
 func update_batteries(current: int, total: int) -> void:
 	battery_label.text = "BATTERIES: " + str(current) + " / " + str(total)

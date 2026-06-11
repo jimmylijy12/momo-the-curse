@@ -15,6 +15,23 @@ var player_in_range : bool = false
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
+	area_entered.connect(_on_area_entered)   # ADD
+	area_exited.connect(_on_area_exited)
+
+func _on_area_entered(area: Area2D) -> void:
+	if area.is_in_group("player"):
+		player_in_range = true
+		_show_prompt()
+		_show_outline()
+		print("Player (area) entered: ", self.name)
+
+func _on_area_exited(area: Area2D) -> void:
+	if area.is_in_group("player"):
+		player_in_range = false
+		_hide_prompt()
+		_cancel_interaction()
+		_hide_outline()
+		print("Player (area) left: ", self.name)
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player") or body.name == "Player":

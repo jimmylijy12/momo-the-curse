@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://dmowwnl8ch5ep"]
+
+[ext_resource type="AudioStream" uid="uid://gjadj62r7wir" path="res://assets/audio/pickup.wav" id="1_l81th"]
+[ext_resource type="Script" uid="uid://blns3ua3ertcj" path="res://scripts/interactables/Fuel.gd" id="1_ytsk4"]
+[ext_resource type="Texture2D" uid="uid://ctpj3ivkehyrp" path="res://assets/sprites/interactables/fuel.png" id="2_nsuh7"]
+[ext_resource type="AudioStream" uid="uid://bf8ya6433bgfe" path="res://assets/audio/drop.wav" id="2_ytsk4"]
+[ext_resource type="Texture2D" uid="uid://di2as14ko0tt7" path="res://assets/sprites/Player_Texture.png" id="5_4lg02"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_nsuh7"]
+
+[node name="Fuel" type="Area2D" unique_id=11617773]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_ytsk4")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1386204373]
+scale = Vector2(0.03, 0.03)
+texture = ExtResource("2_nsuh7")
+
+[node name="PickupSound" type="AudioStreamPlayer" parent="." unique_id=2137645418]
+stream = ExtResource("1_l81th")
+
+[node name="DropSound" type="AudioStreamPlayer" parent="." unique_id=515663175]
+stream = ExtResource("2_ytsk4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1239064133]
+shape = SubResource("CircleShape2D_nsuh7")
+
+[node name="PromptLabel" type="Label" parent="." unique_id=1097204608]
+offset_left = -40.0
+offset_top = -15.0
+theme_override_font_sizes/font_size = 6
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=118804528]
+scale = Vector2(0.05, 0.05)
+energy = 0.5
+texture = ExtResource("5_4lg02")
