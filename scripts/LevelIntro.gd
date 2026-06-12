@@ -47,16 +47,16 @@ func _get_lines_for_level(lvl: int) -> Array:
 		3:
 			return [
 				"► MORE [color=#c0392b]HAUNT[/color] YOU",
-				"► A NEW [color=#e8a020]OBJECTIVE[/color]",
+				"► [color=#e8a020]A NEW OBJECTIVE[/color]",
 				"► Refuel the [color=#e8a020]Generator[/color]",
-				"► Collect [color=#e8a020]4 Batteries[/color]",
+				"► Collect [color=#e8a020]Batteries[/color]",
 				"► Reach the [color=#d4d4e0]Exit[/color]"
 			]
 		4:
 			return [
 				"► THE DARK GROWS DEEPER",
 				"► Momo is [color=#c0392b]FASTER[/color]",
-				"► COLLECT [color=#e8a020]5 Batteries[/color]",
+				"► Collect [color=#e8a020]Batteries[/color]",
 				"► Refuel the [color=#e8a020]Generator[/color]",
 				"► Reach the [color=#d4d4e0]Exit[/color]"
 			]
