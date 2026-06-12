@@ -1,11 +1,13 @@
 extends Node2D
 
 @onready var hud = $HUD
+@onready var move_hint = $HUD/Control/MoveHint
 
 var batteries_collected : int = 0
 var total_batteries : int = 0
 var generator_fueled : bool = false
 var has_generator : bool = false
+var hint_dismissed : bool = false
 
 func _ready() -> void:
 	# Generator spawns everything automatically in its own _ready()
@@ -14,6 +16,20 @@ func _ready() -> void:
 	_connect_signals()
 	_update_hud_rocks()
 	_connect_generator()
+
+func _process(delta: float) -> void:
+	if hint_dismissed:
+		return
+	var player = get_tree().get_first_node_in_group("player")
+	if player == null:
+		return
+	var input = Vector2(
+		Input.get_axis("ui_left", "ui_right"),
+		Input.get_axis("ui_up", "ui_down")
+	)
+	if input.length() > 0.1:
+		hint_dismissed = true
+		move_hint.visible = false
 
 func _connect_generator() -> void:
 	var generator = $Interactables.get_node_or_null("Generator")
