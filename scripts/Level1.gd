@@ -27,6 +27,7 @@ func _connect_generator() -> void:
 func _on_generator_fueled() -> void:
 	generator_fueled = true
 	hud.show_status("GENERATOR ONLINE")
+	$GeneratorSound.play()
 	_try_open_exit()
 
 func _connect_signals() -> void:

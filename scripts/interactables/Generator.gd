@@ -38,8 +38,6 @@ func _consume_fuel(fuel: Area2D) -> void:
 	# Check complete
 	if fuel_count >= fuel_needed:
 		fuel_delivered.emit()
-		if hud:
-			hud.show_status("GENERATOR ONLINE — EXIT OPEN")
 
 func _alert_momos() -> void:
 	const GENERATOR_SOUND_RANGE = 500.0

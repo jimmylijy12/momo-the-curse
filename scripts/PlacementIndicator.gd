@@ -1,7 +1,7 @@
 extends Node2D
-const BOX_W   : float = 12.0
-const BOX_H   : float = 12.0
-const DOT_R   : float = 1.5
+const BOX_W   : float = 7.0
+const BOX_H   : float = 7.0
+const DOT_R   : float = 0.5
 const BOX_COLOR       := Color(1.0, 1.0, 1.0, 0.75)
 const THROW_BOX_COLOR := Color(1.0, 0.7, 0.2, 0.75)  # orange for throw indicator
 const LINE_COLOR      := Color(1.0, 1.0, 1.0, 0.3)

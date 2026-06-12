@@ -33,9 +33,9 @@ func _process(_delta: float) -> void:
 		speaker_icon.frame = 2  # bottom-left  = grey speaker
 	
 	# Fuel status
-	var generator = get_tree().current_scene.get_node_or_null("Interactables/Generator")
-	if generator:
-		status_label.text = "FUEL: " + str(generator.fuel_count) + "/" + str(generator.fuel_needed)
+	#var generator = get_tree().current_scene.get_node_or_null("Interactables/Generator")
+	#if generator:
+		#status_label.text = "FUEL: " + str(generator.fuel_count) + "/" + str(generator.fuel_needed)
 
 func update_batteries(current: int, total: int) -> void:
 	battery_label.text = "BATTERIES: " + str(current) + " / " + str(total)

@@ -30,59 +30,49 @@ func _get_lines_for_level(lvl: int) -> Array:
 	match lvl:
 		1:
 			return [
-				"► MOMO [color=#c0392b]HAUNTS you[/color]",
-				"► MOMO can [color=#c0392b]SEE[/color]",
-				"► COLLECT [color=#e8a020]2 BATTERIES[/color]",
-				"► REACH THE [color=#d4d4e0]EXIT[/color]"
+				"► Momo [color=#c0392b]HAUNTS[/color] you",
+				"► Throw [color=#27ae60]Rocks[/color] to distract Momo",
+				"► Collect [color=#e8a020]2 Batteries[/color]",
+				"► Use [color=#d4d4e0]Torches[/color] to navigate",
+				"► Reach the [color=#d4d4e0]Exit[/color]"
 			]
 		2:
 			return [
 				"► A NEW THREAT HAS ARRIVED",
-				"► MOMO CAN [color=#c0392b]MOVE[/color]",
-				"► MOMO CAN [color=#c0392b]SEE[/color]",
-				"► MOMO CAN [color=#c0392b]PHASE THROUGH WALLS[/color]",
-				"► COLLECT [color=#e8a020]4 BATTERIES[/color]",
-				"► REACH THE [color=#d4d4e0]EXIT[/color]"
+				"► Momo can [color=#c0392b]HEAR[/color]",
+				"► [color=#c0392b]RUNNING[/color] makes too much [color=#c0392b]NOISE[/color]",
+				"► Collect [color=#e8a020]3 Batteries[/color]",
+				"► Reach the [color=#d4d4e0]Exit[/color]"
 			]
 		3:
 			return [
-				"► TWO NOW HUNT YOU",
-				"► MOMO CAN [color=#c0392b]MOVE[/color]",
-				"► MOMO CAN [color=#c0392b]SEE[/color]",
-				"► MOMO CAN [color=#c0392b]PHASE THROUGH WALLS[/color]",
-				"► COLLECT [color=#e8a020]4 BATTERIES[/color]",
-				"► USE [color=#d4d4e0]TORCHES[/color] TO NAVIGATE"
+				"► MORE [color=#c0392b]HAUNT[/color] YOU",
+				"► A NEW [color=#e8a020]OBJECTIVE[/color]",
+				"► Refuel the [color=#e8a020]Generator[/color]",
+				"► Collect [color=#e8a020]4 Batteries[/color]",
+				"► Reach the [color=#d4d4e0]Exit[/color]"
 			]
 		4:
 			return [
 				"► THE DARK GROWS DEEPER",
-				"► TWO MOMOS HUNT YOU",
-				"► MOMO IS [color=#c0392b]FASTER[/color]",
-				"► COLLECT [color=#e8a020]5 BATTERIES[/color]",
-				"► TORCHES ARE YOUR ONLY LIGHT"
+				"► Momo is [color=#c0392b]FASTER[/color]",
+				"► COLLECT [color=#e8a020]5 Batteries[/color]",
+				"► Refuel the [color=#e8a020]Generator[/color]",
+				"► Reach the [color=#d4d4e0]Exit[/color]"
 			]
 		5:
 			return [
 				"► YOU CANNOT HIDE FOREVER",
-				"► THREE MOMOS HUNT YOU",
-				"► MOMO IS [color=#c0392b]FASTER[/color]",
-				"► MOMO CAN [color=#c0392b]HEAR YOU RUN[/color]",
-				"► COLLECT [color=#e8a020]5 BATTERIES[/color]"
+				"► THEY ARE COMING FOR YOU",
 			]
 		6:
 			return [
-				"► ALMOST THERE",
-				"► THREE MOMOS",
 				"► THEY ARE [color=#c0392b]RELENTLESS[/color]",
-				"► COLLECT [color=#e8a020]6 BATTERIES[/color]",
 				"► WALK SLOWLY"
 			]
 		7:
 			return [
-				"► FINAL LEVEL",
-				"► FOUR MOMOS HUNT YOU",
 				"► THEY ARE [color=#c0392b]EVERYWHERE[/color]",
-				"► COLLECT [color=#e8a020]6 BATTERIES[/color]",
 				"► [color=#c0392b]SURVIVE[/color]"
 			]
 		_:
@@ -153,13 +143,19 @@ func _partial_bbcode(full: String, n: int) -> String:
 	var result      : String = ""
 	var plain_count : int    = 0
 	var i           : int    = 0
+	var open_tags   : int    = 0
 
 	while i < full.length() and plain_count < n:
 		var c = full[i]
 		if c == "[":
 			var end = full.find("]", i)
 			if end != -1:
-				result += full.substr(i, end - i + 1)
+				var tag = full.substr(i, end - i + 1)
+				result += tag
+				if tag.begins_with("[color="):
+					open_tags += 1
+				elif tag == "[/color]":
+					open_tags -= 1
 				i = end + 1
 			else:
 				i += 1
@@ -168,7 +164,8 @@ func _partial_bbcode(full: String, n: int) -> String:
 			plain_count += 1
 			i += 1
 
-	if result.contains("[color=") and not result.ends_with("[/color]"):
+	# Close any unclosed tags
+	for t in range(open_tags):
 		result += "[/color]"
 
 	return result

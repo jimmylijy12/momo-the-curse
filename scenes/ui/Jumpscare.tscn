@@ -4,6 +4,7 @@
 [ext_resource type="AudioStream" uid="uid://ctbmkyvpxtjl3" path="res://assets/audio/ScreechSound.mp3" id="2_gtdl2"]
 
 [node name="Jumpscare" type="CanvasLayer" unique_id=1918141259]
+process_mode = 3
 layer = 10
 script = ExtResource("1_jl0kl")
 

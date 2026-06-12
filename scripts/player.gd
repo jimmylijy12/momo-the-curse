@@ -149,10 +149,24 @@ func caught() -> void:
 	var jumpscare = preload("res://scenes/ui/Jumpscare.tscn").instantiate()
 	get_tree().root.add_child(jumpscare)
 	jumpscare.finished.connect(_on_jumpscare_finished)
-	get_tree().paused = false
 
 func _on_jumpscare_finished() -> void:
+	get_tree().paused = false
+	# Wait 2 seconds, then go to game over on any button press
+	await get_tree().create_timer(2.0).timeout
+	# Now wait for any input
+	await _wait_for_any_input()
+	var jumpscare = get_tree().root.get_node_or_null("Jumpscare")
+	if jumpscare:
+		jumpscare.queue_free()
+	await get_tree().process_frame
 	get_tree().change_scene_to_file("res://scenes/ui/GameOver.tscn")
+
+func _wait_for_any_input() -> void:
+	while true:
+		await get_tree().process_frame
+		if Input.is_anything_pressed():
+			return
 
 func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("interact"):

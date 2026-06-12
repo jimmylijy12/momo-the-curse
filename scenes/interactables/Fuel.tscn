@@ -32,6 +32,6 @@ offset_top = -15.0
 theme_override_font_sizes/font_size = 6
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=118804528]
-scale = Vector2(0.05, 0.05)
+scale = Vector2(0.08, 0.08)
 energy = 0.5
 texture = ExtResource("5_4lg02")

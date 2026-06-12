@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://b0tlh7qc6euo" path="res://scripts/Level1.gd" id="1_x4si1"]
 [ext_resource type="PackedScene" uid="uid://mqolpdy4g8sy" path="res://scenes/player/player.tscn" id="3_fh0io"]
 [ext_resource type="Texture2D" uid="uid://rxu68w3mvt6s" path="res://assets/tilesets/Map01.png" id="3_m00rq"]
+[ext_resource type="AudioStream" uid="uid://bvlglftb2wvoi" path="res://assets/audio/generatorMP3.mp3" id="7_brv20"]
 [ext_resource type="PackedScene" uid="uid://t725kwscw7ta" path="res://scenes/ui/HUD.tscn" id="7_m00rq"]
 [ext_resource type="AudioStream" uid="uid://cet6iruu2ow3d" path="res://assets/audio/level horror.wav" id="8_brv20"]
 [ext_resource type="Script" uid="uid://bn0grqydalgin" path="res://scripts/level/LevelGenerator.gd" id="10_e5nfq"]
@@ -374,3 +375,7 @@ color = Color(0.14067128, 0.14064962, 0.20301631, 1)
 
 [node name="LevelGenerator" type="Node2D" parent="." unique_id=750854912]
 script = ExtResource("10_e5nfq")
+
+[node name="GeneratorSound" type="AudioStreamPlayer" parent="." unique_id=1102096949]
+stream = ExtResource("7_brv20")
+volume_db = 5.0
