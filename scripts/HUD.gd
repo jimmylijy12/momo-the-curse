@@ -4,6 +4,7 @@ extends CanvasLayer
 @onready var status_label   = $Control/StatusLabel
 @onready var eye_icon       = $Control/DetectionIcons/EyeIcon
 @onready var speaker_icon   = $Control/DetectionIcons/SpeakerIcon
+@onready var investigate_icon = $Control/DetectionIcons/InvestigateIcon
 
 var momo : Node = null
 var player : Node = null
@@ -31,6 +32,9 @@ func _process(_delta: float) -> void:
 		speaker_icon.frame = 3  # bottom-right = white speaker
 	else:
 		speaker_icon.frame = 2  # bottom-left  = grey speaker
+	
+	# Investigate — white when investigating
+	investigate_icon.frame = 1 if momo.state == momo.State.INVESTIGATE else 0
 	
 	# Fuel status
 	#var generator = get_tree().current_scene.get_node_or_null("Interactables/Generator")

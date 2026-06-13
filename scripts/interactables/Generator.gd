@@ -12,15 +12,14 @@ func _ready() -> void:
 	# Connect BOTH signals — fuel is an Area2D, so it triggers area_entered
 	body_entered.connect(_on_body_entered)
 	area_entered.connect(_on_area_entered)  # ADD THIS
+	body_exited.connect(_on_body_exited)  # ← add this
+	if prompt_label:
+		prompt_label.visible = false
 
 func _on_area_entered(area: Area2D) -> void:
 	# Fuel is an Area2D, so it comes through here
 	if area.is_in_group("fuel") and not area.is_carried:
 		_consume_fuel(area)
-
-func _on_body_entered(body: Node2D) -> void:
-	# Keep for other bodies (player, etc.) if needed
-	pass
 
 func _consume_fuel(fuel: Area2D) -> void:
 	fuel.queue_free()
@@ -54,3 +53,11 @@ func _show_prompt() -> void:
 func _hide_prompt() -> void:
 	if prompt_label:
 		prompt_label.visible = false
+
+func _on_body_entered(body: Node2D) -> void:
+	if body.is_in_group("player"):
+		_show_prompt()  # ← add this
+
+func _on_body_exited(body: Node2D) -> void:
+	if body.is_in_group("player"):
+		_hide_prompt()  # ← add this

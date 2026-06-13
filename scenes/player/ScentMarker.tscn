@@ -12,6 +12,7 @@ script = ExtResource("1_vgjor")
 shape = SubResource("CircleShape2D_2kj6s")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1260475154]
+visible = false
 offset_left = -3.0
 offset_top = -3.0
 offset_right = 3.0

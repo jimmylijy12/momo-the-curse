@@ -93,7 +93,8 @@ func _show_prompt() -> void:
 		return
 	if has_node("PromptLabel"):
 		$PromptLabel.visible = true
-		$PromptLabel.text = "Press [E] to pick up"
+		$PromptLabel.text = "Press [E] to pick up
+		[F] or SPACE to throw"
 
 func _hide_prompt() -> void:
 	if has_node("PromptLabel"):
@@ -125,7 +126,7 @@ func _put_down() -> void:
 		new_prompt.name = "PromptLabel"
 		new_prompt.text = "Press [E] to pick up"
 		new_prompt.visible = false
-		new_prompt.position = Vector2(-40, -15)
+		new_prompt.position = Vector2(-30, -22)
 		var font = load("res://assets/fonts/VCR_OSD_MONO_1.001.ttf")
 		new_prompt.add_theme_font_override("font", font)
 		new_prompt.add_theme_font_size_override("font_size", 6)

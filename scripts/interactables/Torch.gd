@@ -59,7 +59,7 @@ func _drop() -> void:
 	new_prompt.name = "PromptLabel"
 	new_prompt.text = "Press [E] to pick up"
 	new_prompt.visible = false
-	new_prompt.position = Vector2(-40, -15)
+	new_prompt.position = Vector2(-30, -20)
 	var font = load("res://assets/fonts/VCR_OSD_MONO_1.001.ttf")
 	new_prompt.add_theme_font_override("font", font)
 	new_prompt.add_theme_font_size_override("font_size", 6)

@@ -36,7 +36,7 @@ func _connect_generator() -> void:
 	if generator:
 		has_generator = true
 		generator.fuel_delivered.connect(_on_generator_fueled)
-		hud.show_status("COLLECT FUEL & DROP IT ON THE GENERATOR")
+		hud.show_status("COLLECT FUEL & REFUEL THE GENERATOR")
 	else:
 		has_generator = false
 		
