@@ -21,6 +21,7 @@ func _ready() -> void:
 		btn.mouse_entered.connect(_on_hover.bind(btn))
 		btn.focus_mode = Control.FOCUS_ALL
 		btn.add_theme_color_override("font_color", Color("#ffffff"))
+		btn.add_theme_color_override("font_hover_color", Color("#ffffff"))
 		btn.add_theme_font_size_override("font_size", 6)
 		btn.add_theme_stylebox_override("normal",  StyleBoxEmpty.new())
 		btn.add_theme_stylebox_override("hover",   StyleBoxEmpty.new())
@@ -53,17 +54,27 @@ func _animate_title() -> void:
 		.set_trans(Tween.TRANS_SINE)
 
 func _on_hover(btn: Button) -> void:
-	# Unhover previous
-	if last_hovered != null and last_hovered != btn:
-		last_hovered.text = last_hovered.text.trim_prefix("► ")
-		last_hovered.add_theme_color_override("font_color", Color("#ffffff"))
-		last_hovered.add_theme_font_size_override("font_size", 6)
-
-	# Hover new
-	btn.text = "► " + btn.text.trim_prefix("► ")
+	## Unhover previous
+	#if last_hovered != null and last_hovered != btn:
+		#last_hovered.text = last_hovered.text.trim_prefix("► ")
+		#last_hovered.add_theme_color_override("font_color", Color("#ffffff"))
+		#last_hovered.add_theme_font_size_override("font_size", 6)
+#
+	## Hover new
+	#btn.text = "► " + btn.text.trim_prefix("► ")
+	#btn.add_theme_color_override("font_color", Color("#c0392b"))
+	#btn.add_theme_font_size_override("font_size", 6)
+	#last_hovered = btn
+	# Reset ALL buttons to white (normal + hover states)
+	for b in [story_btn, level_btn, options_btn]:
+		b.text = b.text.trim_prefix("► ")
+		b.add_theme_color_override("font_color", Color("#ffffff"))
+		b.add_theme_color_override("font_hover_color", Color("#ffffff"))  # ADD THIS
+	
+	# Highlight hovered button (normal + hover states)
+	btn.text = "► " + btn.text
 	btn.add_theme_color_override("font_color", Color("#c0392b"))
-	btn.add_theme_font_size_override("font_size", 6)
-	last_hovered = btn
+	btn.add_theme_color_override("font_hover_color", Color("#c0392b"))
 
 	if hover_sound:
 		hover_sound.play()

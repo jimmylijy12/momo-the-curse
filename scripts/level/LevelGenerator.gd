@@ -52,7 +52,7 @@ const MAX_ROOM_SIZE = 12
 
 # [map_w, map_h, min_rooms, max_rooms, batteries, torches, momos, rocks, fuel_count, has_generator]
 const LEVEL_CONFIGS = [
-	[35, 35, 4, 5, 2, 5, 1, 4, 3, true],   # Level 1
+	[35, 35, 4, 5, 2, 5, 1, 4, 0, false],   # Level 1
 	[38, 38, 4, 6, 3, 5, 1, 5, 0, false],   # Level 2 — sound detection starts
 	[41, 41, 5, 6, 3, 6, 2, 5, 1, true],   # Level 3
 	[44, 44, 5, 7, 4, 6, 2, 6, 3, true],    # Level 4 — fuel objective starts
