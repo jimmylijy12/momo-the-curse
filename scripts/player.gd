@@ -151,11 +151,17 @@ func caught() -> void:
 	jumpscare.finished.connect(_on_jumpscare_finished)
 
 func _on_jumpscare_finished() -> void:
+	#get_tree().paused = false
+	## Wait 2 seconds, then go to game over on any button press
+	#await get_tree().create_timer(1.0).timeout
+	## Now wait for any input
+	#await _wait_for_any_input()
+	#var jumpscare = get_tree().root.get_node_or_null("Jumpscare")
+	#if jumpscare:
+		#jumpscare.queue_free()
+	#await get_tree().process_frame
+	#get_tree().change_scene_to_file("res://scenes/ui/GameOver.tscn")
 	get_tree().paused = false
-	# Wait 2 seconds, then go to game over on any button press
-	await get_tree().create_timer(2.0).timeout
-	# Now wait for any input
-	await _wait_for_any_input()
 	var jumpscare = get_tree().root.get_node_or_null("Jumpscare")
 	if jumpscare:
 		jumpscare.queue_free()
@@ -183,6 +189,13 @@ func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("throw_rock"):
 		if held_rock != null:
 			held_rock.throw_rock()
+
+func _unhandled_input(event: InputEvent) -> void:
+	if Input.is_action_just_pressed("ui_cancel"):
+		if get_tree().paused:
+			return
+		var pause_menu = preload("res://scenes/ui/PauseMenu.tscn").instantiate()
+		get_tree().root.add_child(pause_menu)
 
 func get_facing_direction() -> Vector2:
 	return last_input.normalized() if last_input.length() > 0.0 else Vector2.DOWN

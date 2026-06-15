@@ -190,7 +190,7 @@ shape = SubResource("CircleShape2D_p47bc")
 [node name="ScentTrail" type="Node2D" parent="." unique_id=1214903251]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=852157215]
-zoom = Vector2(0.8, 0.8)
+zoom = Vector2(0.78, 0.78)
 position_smoothing_enabled = true
 script = ExtResource("3_gmlin")
 

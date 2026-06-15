@@ -21,11 +21,16 @@ func _process(_delta: float) -> void:
 	if momo == null or player == null:
 		return
 
-	# Eye icon — active (white) when momo is chasing
-	if momo.state == momo.State.CHASE:
-		eye_icon.frame = 1      # top-right = white eye
-	else:
-		eye_icon.frame = 0      # top-left  = grey eye
+	# Check if ANY momo is chasing
+	var any_chasing     : bool = false
+	var any_investigating : bool = false
+	for momo in get_tree().get_nodes_in_group("momo"):
+		if momo.state == momo.State.CHASE:
+			any_chasing = true
+		if momo.state == momo.State.INVESTIGATE:
+			any_investigating = true
+
+	eye_icon.frame         = 1 if any_chasing else 0
 
 	# Speaker icon — active (white) when player is making noise
 	if player.noise_level >= 20.0:

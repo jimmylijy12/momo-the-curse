@@ -17,10 +17,12 @@ var can_continue  : bool   = false
 var waiting       : bool   = false
 var scene_changing : bool  = false  # prevents double trigger
 var setup_done : bool = false
+var blink_timer : float = 0.0
 
 const TYPE_SPEED : float = 0.01
 
 func _ready() -> void:
+	AudioManager.stop_music()
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	await get_tree().create_timer(0.1).timeout
 	setup(GameState.current_level, 7, _get_lines_for_level(GameState.current_level))
@@ -30,24 +32,24 @@ func _get_lines_for_level(lvl: int) -> Array:
 	match lvl:
 		1:
 			return [
-				"► Momo [color=#c0392b]HAUNTS[/color] you",
-				"► Throw [color=#27ae60]Rocks[/color] to distract Momo",
-				"► Collect [color=#e8a020]2 Batteries[/color]",
+				"► [color=#c0392b]BEWARE[/color] of your surroundings",
+				"► Throw [color=#27ae60]Rocks[/color] to distract",
+				"► Collect [color=#e8a020]Batteries[/color]",
 				"► Use [color=#d4d4e0]Torches[/color] to navigate",
 				"► Reach the [color=#d4d4e0]Exit[/color]"
 			]
 		2:
 			return [
 				"► A NEW THREAT HAS ARRIVED",
-				"► Momo can [color=#c0392b]HEAR[/color]",
-				"► [color=#c0392b]RUNNING[/color] makes too much [color=#c0392b]NOISE[/color]",
-				"► Collect [color=#e8a020]3 Batteries[/color]",
+				"► IT can [color=#c0392b]HEAR[/color]",
+				"► [color=#c0392b]SPRINTING[/color] makes too much [color=#c0392b]NOISE[/color]",
+				"► Collect [color=#e8a020]Batteries[/color]",
 				"► Reach the [color=#d4d4e0]Exit[/color]"
 			]
 		3:
 			return [
-				"► MORE [color=#c0392b]HAUNT[/color] YOU",
-				"► [color=#e8a020]A NEW OBJECTIVE[/color]",
+				"► YOU ARE GETTING [color=#c0392b]HAUNTED[/color]",
+				"► [color=#e8a020]NEW OBJECTIVE[/color]",
 				"► Refuel the [color=#e8a020]Generator[/color]",
 				"► Collect [color=#e8a020]Batteries[/color]",
 				"► Reach the [color=#d4d4e0]Exit[/color]"
@@ -55,7 +57,7 @@ func _get_lines_for_level(lvl: int) -> Array:
 		4:
 			return [
 				"► THE DARK GROWS DEEPER",
-				"► Momo is [color=#c0392b]FASTER[/color]",
+				"► IT is [color=#c0392b]FASTER[/color]",
 				"► Collect [color=#e8a020]Batteries[/color]",
 				"► Refuel the [color=#e8a020]Generator[/color]",
 				"► Reach the [color=#d4d4e0]Exit[/color]"
@@ -112,6 +114,10 @@ func _start_next_line() -> void:
 	current_char = 0
 
 func _process(delta: float) -> void:
+	if press_label.visible:
+		blink_timer += delta
+		press_label.modulate.a = 1.0 if fmod(blink_timer, 1.0) < 0.5 else 0.0
+
 	if typing_done or waiting or current_label == null:
 		return
 
@@ -137,7 +143,8 @@ func _process(delta: float) -> void:
 
 func _strip_bbcode(text: String) -> String:
 	return text.replace("[color=#c0392b]", "").replace("[/color]", "") \
-		.replace("[color=#e8a020]", "").replace("[color=#d4d4e0]", "")
+		.replace("[color=#e8a020]", "").replace("[color=#d4d4e0]", "") \
+		.replace("[color=#27ae60]", "")
 
 func _partial_bbcode(full: String, n: int) -> String:
 	var result      : String = ""

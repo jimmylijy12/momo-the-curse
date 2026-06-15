@@ -361,9 +361,9 @@ func _do_chase() -> void:
 	if player == null: return
 	patrol_dir = (player.global_position - global_position).normalized()
 
-func _draw() -> void:
-	draw_circle(to_local(left_planted), 5.0, Color.RED)
-	draw_circle(to_local(right_planted), 5.0, Color.BLUE)
+#func _draw() -> void:
+	#draw_circle(to_local(left_planted), 5.0, Color.RED)
+	#draw_circle(to_local(right_planted), 5.0, Color.BLUE)
 	
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player") or body.name == "Player":

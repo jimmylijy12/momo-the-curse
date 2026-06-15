@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bwnr0u1votmnv"]
 
 [ext_resource type="Script" uid="uid://cqr2psobuxchm" path="res://scripts/interactables/Battery.gd" id="1_ijg2u"]
-[ext_resource type="Texture2D" uid="uid://lh4fewgf5dkq" path="res://assets/sprites/battery.png" id="2_pdg7b"]
+[ext_resource type="Texture2D" uid="uid://c01tbccpfuf27" path="res://assets/sprites/interactables/battery1.png" id="2_cith6"]
 [ext_resource type="Texture2D" uid="uid://di2as14ko0tt7" path="res://assets/sprites/Player_Texture.png" id="3_be0ol"]
 [ext_resource type="AudioStream" uid="uid://5efu12ahubk1" path="res://assets/audio/battery_sound.wav" id="4_if6ku"]
 [ext_resource type="AudioStream" uid="uid://ctud8vwyqpuc2" path="res://assets/audio/success.wav" id="5_cith6"]
@@ -33,8 +33,8 @@ theme_override_font_sizes/font_size = 8
 text = "Hold [E] to activate"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=590470308]
-scale = Vector2(0.3, 0.3)
-texture = ExtResource("2_pdg7b")
+scale = Vector2(0.03, 0.03)
+texture = ExtResource("2_cith6")
 
 [node name="ProgressBar" type="ProgressBar" parent="." unique_id=1079901443]
 offset_left = -10.0

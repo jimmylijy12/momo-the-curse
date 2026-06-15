@@ -8,6 +8,7 @@ var fly_speed  : float = 300.0
 var fly_timer  : float = 0.0
 const FLY_DURATION : float = 0.5
 const NOISE_RADIUS : float = 180.0
+var been_picked_up : bool = false
 
 func _ready() -> void:
 	super._ready()
@@ -23,6 +24,7 @@ func _on_interact() -> void:
 		_pick_up()
 
 func _pick_up() -> void:
+	been_picked_up = true
 	var p = get_tree().current_scene.get_node("Player")
 	if p.held_rock != null or p.held_torch != null or p.held_fuel != null:
 		return
@@ -89,6 +91,8 @@ func _land() -> void:
 		$PromptLabel.visible = false
 
 func _show_prompt() -> void:
+	if been_picked_up:
+		return
 	if is_carried or is_flying:
 		return
 	if has_node("PromptLabel"):

@@ -10,6 +10,7 @@ var has_generator : bool = false
 var hint_dismissed : bool = false
 
 func _ready() -> void:
+	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
 	# Generator spawns everything automatically in its own _ready()
 	# Wait for it to finish, then connect our signals
 	await get_tree().create_timer(0.1).timeout

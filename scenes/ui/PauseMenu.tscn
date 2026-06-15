@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://cshxvqepdlbcq"]
+
+[ext_resource type="Script" uid="uid://bowm1a2y8v7nb" path="res://scripts/PauseMenu.gd" id="1_vb6pq"]
+[ext_resource type="AudioStream" uid="uid://cxbq2r2lmpmym" path="res://assets/audio/click sound.wav" id="2_7ida2"]
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=942053349]
+script = ExtResource("1_vb6pq")
+
+[node name="Control" type="Control" parent="." unique_id=1013040784]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=1360510417]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.69803923)
+
+[node name="Label" type="Label" parent="Control" unique_id=1149315692]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -28.5
+offset_top = 5.0
+offset_right = 28.5
+offset_bottom = 20.0
+grow_horizontal = 2
+text = "PAUSED"
+
+[node name="ResumeButton" type="Button" parent="Control" unique_id=1393297709]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -32.5
+offset_top = 30.0
+offset_right = 32.5
+offset_bottom = 53.0
+grow_horizontal = 2
+text = "Resume"
+
+[node name="RestartButton" type="Button" parent="Control" unique_id=488872888]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -65.0
+offset_top = 55.0
+offset_right = 65.0
+offset_bottom = 78.0
+grow_horizontal = 2
+text = "Restart Level"
+
+[node name="MainMenuButton" type="Button" parent="Control" unique_id=1807177368]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -93.5
+offset_top = 80.0
+offset_right = 93.5
+offset_bottom = 103.0
+grow_horizontal = 2
+text = "Return to Main Menu"
+
+[node name="ControlsLabel" type="Label" parent="Control" unique_id=1168053652]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -30.0
+offset_right = 20.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 6
+
+[node name="HoverSound" type="AudioStreamPlayer" parent="Control" unique_id=738788198]
+stream = ExtResource("2_7ida2")

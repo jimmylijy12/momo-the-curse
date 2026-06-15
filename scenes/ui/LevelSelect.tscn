@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://bmak4gf10uy86"]
+
+[ext_resource type="Script" uid="uid://btpdd2ivfhu1o" path="res://scripts/LevelSelect.gd" id="1_2fnwa"]
+[ext_resource type="AudioStream" uid="uid://cxbq2r2lmpmym" path="res://assets/audio/click sound.wav" id="2_wp86k"]
+
+[node name="LevelSelect" type="CanvasLayer" unique_id=518069005]
+script = ExtResource("1_2fnwa")
+
+[node name="Control" type="Control" parent="." unique_id=644366962]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=1275010388]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="Control" unique_id=2145004980]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -56.5
+offset_right = 56.5
+offset_bottom = 15.0
+grow_horizontal = 2
+text = "Select Level"
+
+[node name="ButtonsContainer" type="VBoxContainer" parent="Control" unique_id=1745491882]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="BackButton" type="Button" parent="Control" unique_id=1944537027]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 49.0
+offset_bottom = 23.0
+text = "Back"
+
+[node name="HoverSound" type="AudioStreamPlayer" parent="Control" unique_id=1161132101]
+stream = ExtResource("2_wp86k")

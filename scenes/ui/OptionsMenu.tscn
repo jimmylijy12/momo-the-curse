@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://dilgf2dg5hejp"]
+
+[ext_resource type="Script" uid="uid://bwhdc6m2qxu5f" path="res://scripts/OptionsMenu.gd" id="1_i16wg"]
+[ext_resource type="AudioStream" uid="uid://cxbq2r2lmpmym" path="res://assets/audio/click sound.wav" id="2_85c7g"]
+
+[node name="OptionsMenu" type="CanvasLayer" unique_id=335388797]
+script = ExtResource("1_i16wg")
+
+[node name="Control" type="Control" parent="." unique_id=1216515121]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=1275815799]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="Control" unique_id=943908781]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -33.0
+offset_top = 7.5
+offset_right = 33.0
+offset_bottom = 22.5
+grow_horizontal = 2
+text = "OPTIONS"
+
+[node name="Label2" type="Label" parent="Control" unique_id=742192752]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -28.5
+offset_top = 20.0
+offset_right = 28.5
+offset_bottom = 35.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 10
+text = "VOLUME"
+horizontal_alignment = 1
+
+[node name="VolumeSlider" type="HSlider" parent="Control" unique_id=873725200]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -25.0
+offset_top = 41.0
+offset_right = 73.0
+offset_bottom = 57.0
+grow_horizontal = 2
+scale = Vector2(0.5, 0.5)
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="Label3" type="Label" parent="Control" unique_id=1477118644]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -402.5
+offset_top = -25.0
+offset_right = 402.5
+offset_bottom = 34.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 6
+text = "CONTROLS
+
+WASD / ARROWS — MOVE
+E — PICK UP / DROP
+F / SPACE — THROW"
+horizontal_alignment = 1
+
+[node name="BackButton" type="Button" parent="Control" unique_id=825544449]
+layout_mode = 0
+offset_right = 46.0
+offset_bottom = 23.0
+text = "Back"
+
+[node name="QuitButton" type="Button" parent="Control" unique_id=256547903]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -46.5
+offset_top = -45.0
+offset_right = 46.5
+offset_bottom = -22.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Quit Game"
+
+[node name="HoverSound" type="AudioStreamPlayer" parent="Control" unique_id=1739427406]
+stream = ExtResource("2_85c7g")

@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://jk4xmul4mm1n" path="res://scripts/MainMenu.gd" id="1_6jbdy"]
 [ext_resource type="FontFile" uid="uid://b8dq6ski32t4h" path="res://assets/fonts/VCR_OSD_MONO_1.001.ttf" id="2_2ysvc"]
-[ext_resource type="AudioStream" uid="uid://cwse5v8mf8mby" path="res://assets/audio/horror logo.wav" id="2_iwbf0"]
 [ext_resource type="Texture2D" uid="uid://b58bwmhp20o0f" path="res://assets/sprites/hud/title3.png" id="3_e2per"]
 [ext_resource type="AudioStream" uid="uid://cxbq2r2lmpmym" path="res://assets/audio/click sound.wav" id="3_iwbf0"]
 [ext_resource type="Texture2D" uid="uid://dks741hh4muob" path="res://assets/sprites/hud/titlescreen.png" id="3_xpiny"]
@@ -446,7 +445,7 @@ position = Vector2(159.5, 91.500015)
 scale = Vector2(0.7583732, 0.58466464)
 sprite_frames = SubResource("SpriteFrames_ayd4e")
 animation = &"title"
-frame_progress = 0.9525012
+frame_progress = 0.32902786
 
 [node name="ColorRect" type="ColorRect" parent="Control" unique_id=1631219663]
 layout_mode = 1
@@ -480,7 +479,6 @@ GAME"
 horizontal_alignment = 1
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Control" unique_id=304281747]
-stream = ExtResource("2_iwbf0")
 autoplay = true
 
 [node name="HoverSound" type="AudioStreamPlayer" parent="Control" unique_id=1027957448]
@@ -543,13 +541,13 @@ modulate = Color(1, 1, 1, 0.078431375)
 position = Vector2(163.26563, 93.921875)
 scale = Vector2(1.0500648, 0.65481985)
 sprite_frames = SubResource("SpriteFrames_qa4gi")
-frame_progress = 0.29668704
+frame_progress = 0.047952663
 
 [node name="TitleSprite" type="AnimatedSprite2D" parent="Control" unique_id=67805981]
 position = Vector2(162, 44)
 scale = Vector2(0.63869303, 0.55727005)
 sprite_frames = SubResource("SpriteFrames_eg2od")
-frame_progress = 0.012142794
+frame_progress = 0.017273115
 
 [node name="Sprite2D" type="Sprite2D" parent="Control" unique_id=243896303]
 modulate = Color(1, 1, 1, 0.078431375)

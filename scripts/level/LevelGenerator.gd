@@ -56,9 +56,9 @@ const LEVEL_CONFIGS = [
 	[38, 38, 4, 6, 3, 5, 1, 5, 0, false],   # Level 2 — sound detection starts
 	[41, 41, 5, 6, 3, 6, 2, 5, 1, true],   # Level 3
 	[44, 44, 5, 7, 4, 6, 2, 6, 3, true],    # Level 4 — fuel objective starts
-	[47, 47, 6, 7, 4, 7, 3, 6, 3, true],    # Level 5
+	[47, 47, 6, 7, 4, 6, 3, 6, 3, true],    # Level 5
 	[50, 50, 6, 8, 5, 7, 3, 7, 5, true],    # Level 6
-	[53, 53, 7, 8, 5, 8, 4, 7, 6, true],    # Level 7
+	[53, 53, 7, 8, 5, 7, 4, 7, 6, true],    # Level 7
 ]
 
 

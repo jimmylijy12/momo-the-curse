@@ -14,6 +14,7 @@ var flash_timer : float = 0.0
 var last_hovered : Button = null
 
 func _ready() -> void:
+	AudioManager.play_music(preload("res://assets/audio/horror logo.wav"))
 	momo_anim.play("default")
 	momo.play("default")
 
@@ -85,10 +86,10 @@ func _on_volume_changed(value: float) -> void:
 func _on_story_pressed() -> void:
 	GameState.current_level = 1
 	GameState.total_levels = 7
-	get_tree().change_scene_to_file("res://scenes/ui/LevelIntro.tscn")
+	get_tree().change_scene_to_file("res://scenes/ui/StoryIntro.tscn")
 
 func _on_level_select_pressed() -> void:
-	pass
+	get_tree().change_scene_to_file("res://scenes/ui/LevelSelect.tscn")
 
 func _on_options_pressed() -> void:
-	pass
+	get_tree().change_scene_to_file("res://scenes/ui/OptionsMenu.tscn")
