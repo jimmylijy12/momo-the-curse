@@ -15,6 +15,16 @@ func _ready() -> void:
 	body_exited.connect(_on_body_exited)  # ← add this
 	if prompt_label:
 		prompt_label.visible = false
+	
+	match GameState.current_level:
+		1: fuel_needed = 0
+		2: fuel_needed = 0
+		3: fuel_needed = 2
+		4: fuel_needed = 3
+		5: fuel_needed = 3
+		6: fuel_needed = 5
+		7: fuel_needed = 6
+		_: fuel_needed = 3
 
 func _on_area_entered(area: Area2D) -> void:
 	# Fuel is an Area2D, so it comes through here

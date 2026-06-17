@@ -147,7 +147,7 @@ func _input(event: InputEvent) -> void:
 		scene_changing = true
 
 		get_tree().change_scene_to_file(
-			"res://scenes/ui/LevelIntro.tscn"
+			"res://scenes/ui/StoryImages.tscn"
 		)
 
 

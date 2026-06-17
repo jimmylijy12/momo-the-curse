@@ -72,6 +72,7 @@ grow_horizontal = 2
 text = "Return to Main Menu"
 
 [node name="ControlsLabel" type="Label" parent="Control" unique_id=1168053652]
+visible = false
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5

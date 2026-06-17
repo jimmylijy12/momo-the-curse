@@ -54,7 +54,7 @@ const MAX_ROOM_SIZE = 12
 const LEVEL_CONFIGS = [
 	[35, 35, 4, 5, 2, 5, 1, 4, 0, false],   # Level 1
 	[38, 38, 4, 6, 3, 5, 1, 5, 0, false],   # Level 2 — sound detection starts
-	[41, 41, 5, 6, 3, 6, 2, 5, 1, true],   # Level 3
+	[41, 41, 5, 6, 3, 6, 2, 5, 2, true],   # Level 3
 	[44, 44, 5, 7, 4, 6, 2, 6, 3, true],    # Level 4 — fuel objective starts
 	[47, 47, 6, 7, 4, 6, 3, 6, 3, true],    # Level 5
 	[50, 50, 6, 8, 5, 7, 3, 7, 5, true],    # Level 6

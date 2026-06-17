@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://bp1hygf4oowtc"]
+
+[ext_resource type="Script" uid="uid://c75qjralqla2p" path="res://scripts/StoryImages.gd" id="1_rm6uc"]
+
+[node name="StoryImages" type="CanvasLayer" unique_id=167172669]
+script = ExtResource("1_rm6uc")
+
+[node name="Control" type="Control" parent="." unique_id=1259591117]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=15985816]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="StoryImage" type="TextureRect" parent="Control" unique_id=1279829586]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
